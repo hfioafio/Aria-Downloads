@@ -126,6 +126,18 @@ try {
   }
   assert.deepEqual(report.errors, [], 'JavaScript errors')
   assert.deepEqual(report.externalRequests, [], 'Unexpected external requests')
+  for (const lang of ['fr', 'en']) {
+    const article = lang === 'fr' ? 'installer-aria-mac.html' : 'install-aria-mac.html'
+    await call('Emulation.setDeviceMetricsOverride', { width: 390, height: 900, deviceScaleFactor: 1, mobile: false })
+    await call('Page.navigate', { url: `${base}/docs/${article}` })
+    await wait(`document.readyState==='complete' && !!document.querySelector('.site-guide')`)
+    await click('.site-guide summary')
+    const guide = await evaluate(`(() => {const v=document.querySelector('.site-guide video');return {open:document.querySelector('.site-guide').open,paused:v.paused,preload:v.preload,width:v.getBoundingClientRect().width,caption:v.querySelector('track').srclang,overflow:document.documentElement.scrollWidth>innerWidth+1}})()`)
+    assert.ok(guide.open && guide.paused && guide.preload === 'none' && guide.width <= 390 && !guide.overflow)
+    assert.equal(guide.caption, lang)
+    await capture(`${lang}-390-install-guide`)
+    report.cases.push({ name: `${lang}-390-install-guide`, ...guide })
+  }
   if (process.argv.includes('--render-guides')) {
     await call('Emulation.setDeviceMetricsOverride', { width: 1080, height: 1920, deviceScaleFactor: 1, mobile: false })
     const stamp = seconds => {

@@ -109,3 +109,7 @@ footer { margin-top:60px; border-top:1px solid var(--line); padding:26px 0 46px;
 code { font-family:"SF Mono",ui-monospace,Menlo,monospace; font-size:.92em; background:var(--surface-2);
   border:1px solid var(--line); border-radius:6px; padding:2px 6px; color:var(--ink); white-space:nowrap }
 td code { white-space:nowrap }
+
+.site-guide summary { display:flex; align-items:center; min-height:44px }
+.site-guide video { display:block; width:100%; max-width:360px; max-height:70vh; aspect-ratio:9/16; object-fit:contain; margin:18px auto; border-radius:20px; background:#f6f6f3 }
+.site-guide p { font-size:14px; margin-bottom:0 }
