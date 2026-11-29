@@ -159,6 +159,9 @@
     .hero h1 .accent { color:var(--blue) }
     .hero .lede { max-width:590px; margin-top:27px }
     .hero-actions { display:flex; gap:11px; flex-wrap:wrap; margin-top:29px }
+    .hero-offer { margin-top:18px; max-width:590px; color:var(--ink-2); font-size:15px; line-height:1.55 }
+    .hero-offer strong { color:var(--ink); font-weight:650 }
+    .hero-help { display:inline-flex; align-items:center; min-height:44px; margin-top:5px; color:var(--blue); font-size:13px; text-decoration:underline; text-underline-offset:3px }
     .hero-meta { display:flex; gap:18px; flex-wrap:wrap; margin-top:20px; color:var(--ink-3); font-size:12px }
     .hero-meta span { display:flex; align-items:center; gap:7px }
     .hero-meta i { width:4px; height:4px; border-radius:50%; background:currentColor }
@@ -355,6 +358,10 @@
     .download-badge { padding:5px 8px; border-radius:999px; background:rgba(41,151,255,.18); color:#8cc7ff; font-size:10px; font-weight:760; letter-spacing:.04em; text-transform:uppercase }
     .download-card .button { width:100%; margin-top:auto; border:0; background:#fff; color:#111216; box-shadow:none }
     .download-card.recommended .button { background:var(--accent); color:#fff }
+    .download-help { max-width:780px; margin:18px auto 0; color:rgba(255,255,255,.84); text-align:left; font-size:14px; line-height:1.6 }
+    .download-help summary { min-height:44px; padding:10px 0; color:#fff; cursor:pointer; font-weight:650 }
+    .download-help p { margin:8px 0 }
+    .download-help a { display:inline-flex; align-items:center; min-height:44px; color:#8cc7ff; text-decoration:underline; text-underline-offset:3px }
     .install-guide { max-width:780px; margin:14px auto 0; padding:22px 25px; border:1px solid rgba(255,255,255,.10); border-radius:20px; background:rgba(255,255,255,.035); text-align:left }
     .install-guide h3 { font-size:17px; letter-spacing:-.02em }
     .install-steps { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-top:17px; counter-reset:install }
@@ -529,10 +536,12 @@
           <div class="hero-kicker"><i></i> Dictée native pour macOS</div>
           <h1>Parlez au Mac.<br>Aria écrit <span class="accent">partout.</span></h1>
           <p class="lede">Dans Mail, Messages, Notes ou n’importe quel champ de texte. Un raccourci, votre voix, et la phrase apparaît là où se trouve le curseur.</p>
+          <p class="hero-offer"><strong>2 000 mots gratuits chaque semaine.</strong><br>Aucun compte à créer. Bêta pour macOS 11 et suivants.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#telecharger">Télécharger Aria</a>
+            <a class="button button-primary" href="#telecharger">Télécharger gratuitement</a>
             <a class="button button-quiet" href="#video" data-play-video>Voir Aria écrire</a>
           </div>
+          <a class="hero-help" href="installer-aria-mac.html">Première installation ? Suivez le guide</a>
           <div class="hero-meta">
             <span><i></i> Mode local disponible</span>
             <span><i></i> Garde votre langue</span>
@@ -606,7 +615,7 @@
               video.load()
             })()
           </script>
-           <figcaption>23 secondes · Présentation animée des usages d’Aria · <a href="https://www.youtube.com/playlist?list=PLZZLp_GlfQhs" target="_blank" rel="noopener noreferrer">Autres démonstrations sur YouTube</a></figcaption>
+           <figcaption>23 secondes · Présentation animée des usages d’Aria · <a href="https://www.youtube.com/@aria-dictee-mac/shorts" target="_blank" rel="noopener noreferrer">Autres démonstrations sur YouTube</a></figcaption>
         </figure>
       </div>
     </section>
@@ -794,22 +803,27 @@
         <div class="beta-card reveal">
           <p class="eyebrow">Version 2.62.2</p>
           <h2>Installez. Parlez.<br>Aria écrit.</h2>
-          <p class="lede">Choisissez votre Mac. Le DMG contient seulement l’application compilée, ses ressources et les instructions d’installation — jamais le dépôt de développement.</p>
+          <p class="lede">Commencez avec 2 000 mots gratuits par semaine. Choisissez le fichier adapté à la puce de votre Mac, puis glissez Aria dans Applications.</p>
           <div class="download-grid" role="group" aria-label="Téléchargements Aria pour macOS">
             <article class="download-card recommended" data-download-card="arm64">
-              <div class="download-top"><div><small>Mac récents · M1 à M4+</small><h3>Apple Silicon</h3></div><span class="download-badge">Recommandé</span></div>
-              <p>Version native arm64 pour MacBook, iMac, Mac mini, Mac Studio et Mac Pro équipés d’une puce Apple.</p>
+              <div class="download-top"><div><small>Mac avec puce Apple</small><h3>Apple Silicon</h3></div><span class="download-badge">Recommandé</span></div>
+              <p>Pour les Mac équipés d’une puce Apple M1, M2, M3, M4 ou d’une génération suivante.</p>
               <a class="button" href="https://github.com/hfioafio/Aria-Downloads/releases/download/v2.62.2/Aria-Installer-2.62.2-Apple-Silicon.dmg" data-download="arm64">Télécharger le DMG</a>
             </article>
             <article class="download-card" data-download-card="x64">
               <div class="download-top"><div><small>Mac Intel</small><h3>Intel</h3></div><span class="download-badge" hidden>Votre Mac</span></div>
-              <p>Version x64 distincte pour les Mac commercialisés avant la transition vers les puces Apple.</p>
+              <p>Pour les Mac dont la rubrique « À propos de ce Mac » indique un processeur Intel.</p>
               <a class="button" href="https://github.com/hfioafio/Aria-Downloads/releases/download/v2.62.2/Aria-Installer-2.62.2-Intel.dmg" data-download="x64">Télécharger le DMG</a>
             </article>
           </div>
+          <details class="download-help">
+            <summary>Apple Silicon ou Intel : quel fichier choisir ?</summary>
+            <p>Sur votre Mac, ouvrez le menu Apple  → <strong>À propos de ce Mac</strong>. Si la ligne <strong>Puce</strong> indique Apple, choisissez <strong>Apple Silicon</strong>. Si la ligne <strong>Processeur</strong> indique Intel, choisissez <strong>Intel</strong>.</p>
+            <a href="https://support.apple.com/fr-fr/116943" target="_blank" rel="noopener noreferrer">Voir le guide Apple</a>
+          </details>
           <p class="beta-meta">Avec Homebrew : <code>brew install --cask hfioafio/aria/aria</code></p>
           <div class="install-guide">
-            <h3>Première ouverture sans abonnement Apple Developer</h3>
+            <h3>Première ouverture sur macOS</h3>
             <div class="install-steps">
               <div class="install-step">Ouvrez le DMG téléchargé.</div>
               <div class="install-step">Glissez Aria dans Applications.</div>
@@ -1051,14 +1065,14 @@
   <!-- install-dialog:start -->
   <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-dialog-title">
     <button class="install-dialog-close" type="button" data-close aria-label="Fermer">×</button>
-    <h2 id="install-dialog-title">Votre téléchargement a commencé</h2>
-    <p class="install-dialog-sub">Trois étapes, une seule fois.</p>
+    <h2 id="install-dialog-title">Installer Aria sur votre Mac</h2>
+    <p class="install-dialog-sub">Après le téléchargement, suivez ces trois étapes.</p>
     <ol class="install-dialog-steps">
       <li><span>1</span><p><strong>Ouvrez le fichier téléchargé</strong> et glissez Aria sur le dossier Applications.</p></li>
       <li><span>2</span><p><strong>Ouvrez Aria.</strong> Si macOS dit qu’il n’a pas pu vérifier Aria, cliquez sur <strong>Terminé</strong>.</p></li>
       <li><span>3</span><p><strong>Ouvrez Confidentialité et sécurité</strong>, descendez, puis cliquez sur <strong>Ouvrir quand même</strong>.<a class="install-dialog-link" href="x-apple.systempreferences:com.apple.preference.security?General">Ouvrir Confidentialité et sécurité</a></p></li>
     </ol>
-    <p class="install-dialog-note">Aria vous guide ensuite pour le micro et l’écriture dans vos apps, en une minute.</p>
+    <p class="install-dialog-note">Aria vous guide ensuite pour autoriser le micro et l’écriture dans vos apps.</p>
     <button class="button button-primary install-dialog-ok" type="button" data-close>Compris</button>
   </dialog>
   <style>

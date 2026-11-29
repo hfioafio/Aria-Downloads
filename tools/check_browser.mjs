@@ -1,0 +1,135 @@
+// Isolated public-site checks. Node 22 and the runner's Chrome; no dependencies or user profile.
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { createServer } from 'node:http'
+import { readFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { resolve, extname, sep } from 'node:path'
+
+const root = resolve(import.meta.dirname, '..')
+const output = resolve(root, 'work/browser-check')
+await mkdir(output, { recursive: true })
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' }
+const server = createServer(async (request, response) => {
+  try {
+    const path = resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname))
+    if (!path.startsWith(root + sep)) throw Error('Invalid path')
+    response.setHeader('Content-Type', types[extname(path)] || 'application/octet-stream')
+    response.end(await readFile(path))
+  } catch { response.writeHead(404).end() }
+})
+await new Promise(done => server.listen(0, '127.0.0.1', done))
+const base = `http://127.0.0.1:${server.address().port}`
+const profile = await mkdtemp(resolve(tmpdir(), 'aria-site-browser-'))
+const chrome = spawn(process.env.CHROME_BIN || 'google-chrome', [
+  '--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-background-networking',
+  '--mute-audio', '--no-first-run', '--no-default-browser-check',
+  `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank'
+], { stdio: ['ignore', 'ignore', 'pipe'] })
+let socket
+const report = { cases: [], errors: [], externalRequests: [] }
+try {
+  const endpoint = await new Promise((done, reject) => {
+    const timeout = setTimeout(() => reject(Error('Chrome startup timeout')), 15000)
+    chrome.once('error', reject)
+    chrome.stderr.on('data', chunk => {
+      const match = String(chunk).match(/DevTools listening on (ws:\/\/\S+)/)
+      if (match) { clearTimeout(timeout); done(match[1]) }
+    })
+  })
+  socket = new WebSocket(endpoint)
+  await new Promise((done, reject) => { socket.onopen = done; socket.onerror = reject })
+  let id = 0
+  const pending = new Map()
+  socket.onmessage = ({ data }) => {
+    const message = JSON.parse(data)
+    if (message.id) {
+      const entry = pending.get(message.id)
+      if (!entry) return
+      clearTimeout(entry.timeout); pending.delete(message.id)
+      message.error ? entry.reject(Error(message.error.message)) : entry.done(message.result)
+    }
+    if (message.method === 'Runtime.exceptionThrown') report.errors.push(message.params.exceptionDetails.text)
+    if (message.method === 'Network.requestWillBeSent') {
+      const url = message.params.request.url
+      if (/^https?:/.test(url) && !url.startsWith(base)) report.externalRequests.push(url)
+    }
+  }
+  const send = (method, params = {}, sessionId) => new Promise((done, reject) => {
+    const key = ++id
+    const timeout = setTimeout(() => { pending.delete(key); reject(Error(`Timeout: ${method}`)) }, 20000)
+    pending.set(key, { done, reject, timeout })
+    socket.send(JSON.stringify({ id: key, method, params, ...(sessionId ? { sessionId } : {}) }))
+  })
+  const { targetId } = await send('Target.createTarget', { url: 'about:blank' })
+  const { sessionId } = await send('Target.attachToTarget', { targetId, flatten: true })
+  const call = (method, params) => send(method, params, sessionId)
+  await call('Page.enable'); await call('Runtime.enable'); await call('Network.enable')
+  // Never request an installer, even if the download-click interception were to fail.
+  await call('Network.setBlockedURLs', { urls: ['*://github.com/*', '*://www.youtube.com/*'] })
+  const evaluate = async expression => {
+    const result = await call('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true })
+    if (result.exceptionDetails) throw Error(result.exceptionDetails.text)
+    return result.result.value
+  }
+  const wait = async expression => {
+    for (let retry = 0; retry < 60; retry++) {
+      if (await evaluate(expression)) return
+      await new Promise(done => setTimeout(done, 100))
+    }
+    throw Error(`Condition not met: ${expression}`)
+  }
+  const click = async selector => {
+    const point = await evaluate(`(() => { const el=document.querySelector(${JSON.stringify(selector)}); el.scrollIntoView({behavior:'instant',block:'center'}); const r=el.getBoundingClientRect(); return {x:r.x+r.width/2,y:r.y+r.height/2}; })()`)
+    await call('Input.dispatchMouseEvent', { type: 'mousePressed', ...point, button: 'left', clickCount: 1 })
+    await call('Input.dispatchMouseEvent', { type: 'mouseReleased', ...point, button: 'left', clickCount: 1 })
+  }
+  const capture = async name => {
+    const { data } = await call('Page.captureScreenshot', { format: 'jpeg', quality: 84 })
+    await writeFile(resolve(output, name + '.jpg'), Buffer.from(data, 'base64'))
+  }
+  for (const lang of ['fr', 'en']) for (const width of [390, 1440]) for (const theme of ['light', 'dark']) {
+    const name = `${lang}-${width}-${theme}`
+    await call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
+    await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] })
+    const page = lang === 'fr' ? 'index.html' : 'en.html'
+    await call('Page.navigate', { url: `${base}/docs/${page}?check=${name}` })
+    await wait(`document.readyState==='complete' && !!document.querySelector('.hero-offer')`)
+    await evaluate(`localStorage.removeItem('aria-site-theme');document.querySelector('[data-theme-choice="auto"]').click()`)
+    assert.equal(await evaluate(`document.documentElement.dataset.theme`), theme)
+    assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth+1`), `${name}: horizontal overflow`)
+    assert.match(await evaluate(`document.querySelector('.hero-offer').innerText`), lang === 'fr' ? /2\s*000/ : /2,000/)
+    await capture(name + '-home')
+    await click('.hero-actions .button-primary')
+    await wait(`location.hash===${JSON.stringify(lang === 'fr' ? '#telecharger' : '#download')}`)
+    await click('.download-help summary')
+    assert.equal(await evaluate(`document.querySelector('.download-help').open`), true)
+    await capture(name + '-choose-mac')
+    const links = await evaluate(`Array.from(document.querySelectorAll('a[data-download]'),a=>a.href)`)
+    assert.equal(links.length, 2)
+    assert.ok(links.some(url => url.endsWith('-Apple-Silicon.dmg')) && links.some(url => url.endsWith('-Intel.dmg')))
+    // Suppress only the network navigation; the site's real installation helper must still open.
+    await evaluate(`document.addEventListener('click',event=>{if(event.target.closest('a[data-download]'))event.preventDefault()},true)`)
+    await click('a[data-download="arm64"]')
+    await wait(`document.getElementById('install-dialog').open`)
+    assert.ok(await evaluate(`document.getElementById('install-dialog').getBoundingClientRect().width<=innerWidth`))
+    if (width === 390) await capture(name + '-install')
+    await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
+    await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 })
+    await wait(`!document.getElementById('install-dialog').open`)
+    await click(lang === 'fr' ? '[data-theme-choice="dark"]' : '[data-theme-choice="light"]')
+    assert.equal(await evaluate(`document.documentElement.dataset.theme`), lang === 'fr' ? 'dark' : 'light')
+    report.cases.push({ name, links, overflow: false, dialog: 'opened and closed with Escape', theme: 'system and manual verified' })
+  }
+  assert.deepEqual(report.errors, [], 'JavaScript errors')
+  assert.deepEqual(report.externalRequests, [], 'Unexpected external requests')
+  await send('Browser.close')
+  console.log(`${report.cases.length} browser scenarios passed; no installer or third-party request.`)
+} finally {
+  await writeFile(resolve(output, 'report.json'), JSON.stringify(report, null, 2))
+  socket?.close()
+  // This process belongs only to the isolated CI test, never to a user browser session.
+  if (chrome.exitCode === null) chrome.kill('SIGTERM')
+  server.close()
+  await rm(profile, { recursive: true, force: true }).catch(() => {})
+}
