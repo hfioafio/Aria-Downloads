@@ -22,7 +22,7 @@ await new Promise(done => server.listen(0, '127.0.0.1', done))
 const base = `http://127.0.0.1:${server.address().port}`
 const profile = await mkdtemp(resolve(tmpdir(), 'aria-site-browser-'))
 const chrome = spawn(process.env.CHROME_BIN || 'google-chrome', [
-  '--headless=new', '--no-sandbox', '--disable-dev-shm-usage', '--disable-background-networking',
+  '--headless=new', '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--disable-background-networking',
   '--mute-audio', '--no-first-run', '--no-default-browser-check',
   `--user-data-dir=${profile}`, '--remote-debugging-port=0', 'about:blank'
 ], { stdio: ['ignore', 'ignore', 'pipe'] })
@@ -30,10 +30,13 @@ let socket
 const report = { cases: [], errors: [], externalRequests: [] }
 try {
   const endpoint = await new Promise((done, reject) => {
-    const timeout = setTimeout(() => reject(Error('Chrome startup timeout')), 15000)
+    let startup = ''
+    const timeout = setTimeout(() => reject(Error(`Chrome startup timeout: ${startup.slice(-3000)}`)), 60000)
     chrome.once('error', reject)
+    chrome.once('exit', (code, signal) => { clearTimeout(timeout); reject(Error(`Chrome exited (${code}/${signal}): ${startup.slice(-3000)}`)) })
     chrome.stderr.on('data', chunk => {
-      const match = String(chunk).match(/DevTools listening on (ws:\/\/\S+)/)
+      startup = (startup + String(chunk)).slice(-12000)
+      const match = startup.match(/DevTools listening on (ws:\/\/\S+)/)
       if (match) { clearTimeout(timeout); done(match[1]) }
     })
   })
