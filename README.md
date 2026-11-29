@@ -6,7 +6,8 @@ no copy and paste.
 
 [Website](https://hfioafio.github.io/Aria-Downloads/en.html) ·
 [Site français](https://hfioafio.github.io/Aria-Downloads/) ·
-[Video demos / Démonstrations (FR / EN)](https://www.youtube.com/@aria-dictee-mac/shorts) ·
+[Aria demo in English](https://www.youtube.com/watch?v=-g21QpV0uJc) ·
+[Aria tutorial in French](https://www.youtube.com/watch?v=AKOJy_SG0Sk) ·
 [Latest release v2.62.2](https://github.com/hfioafio/Aria-Downloads/releases/tag/v2.62.2) ·
 [Report an issue](https://github.com/hfioafio/Aria-Downloads/issues/new)
 
