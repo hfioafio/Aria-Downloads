@@ -1,6 +1,6 @@
 // Isolated public-site checks. Node 22 and the runner's Chrome; no dependencies or user profile.
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
+import { spawn, execFileSync } from 'node:child_process'
 import { createServer } from 'node:http'
 import { readFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
@@ -123,6 +123,37 @@ try {
   }
   assert.deepEqual(report.errors, [], 'JavaScript errors')
   assert.deepEqual(report.externalRequests, [], 'Unexpected external requests')
+  if (process.argv.includes('--render-guides')) {
+    await call('Emulation.setDeviceMetricsOverride', { width: 1080, height: 1920, deviceScaleFactor: 1, mobile: false })
+    const stamp = seconds => {
+      const ms = Math.round(seconds * 1000)
+      return `00:${String(Math.floor(ms / 60000)).padStart(2, '0')}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')},${String(ms % 1000).padStart(3, '0')}`
+    }
+    for (const lang of ['fr', 'en']) {
+      const concat = [], captions = []
+      let duration = 0
+      for (let scene = 0; scene < 5; scene++) {
+        await call('Page.navigate', { url: `${base}/tools/installation-guide.html?lang=${lang}&scene=${scene}` })
+        await wait(`document.readyState==='complete' && !!window.installGuide`)
+        await evaluate(`document.fonts.ready`)
+        const { scenes } = await evaluate(`window.installGuide`)
+        const data = scenes[scene], name = `guide-${lang}-${scene}`
+        assert.ok(await evaluate(`document.getElementById('steps').getBoundingClientRect().bottom < document.querySelector('footer').getBoundingClientRect().top`), `${name}: overlapping text`)
+        await capture(name)
+        concat.push(`file '${name}.jpg'\nduration ${data.seconds}`)
+        captions.push(`${scene + 1}\n${stamp(duration)} --> ${stamp(duration + data.seconds)}\n${data.title.replaceAll('\n', ' ')}\n${data.body.replaceAll('\n', ' ')}`)
+        duration += data.seconds
+      }
+      concat.push(`file 'guide-${lang}-4.jpg'`)
+      const list = resolve(output, `guide-${lang}.txt`)
+      await writeFile(list, concat.join('\n') + '\n')
+      await writeFile(resolve(output, `aria-installation-${lang}.srt`), captions.join('\n\n') + '\n')
+      execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', '-threads', '1', '-filter_threads', '1', '-f', 'concat', '-safe', '0', '-i', list, '-f', 'lavfi', '-i', 'anullsrc=r=44100:cl=stereo', '-t', String(duration), '-r', '24', '-c:v', 'libx264', '-preset', 'fast', '-crf', '25', '-pix_fmt', 'yuv420p', '-threads', '1', '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', resolve(output, `aria-installation-${lang}.mp4`)], { timeout: 90000, stdio: 'pipe' })
+      execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-threads', '1', '-i', resolve(output, `aria-installation-${lang}.mp4`), '-f', 'null', '-'], { timeout: 30000, stdio: 'pipe' })
+      report.guides ??= []
+      report.guides.push({ lang, duration, width: 1080, height: 1920, silent: true, disclosure: 'Illustrated installation guide, no simulated product screen or performance claim', fullDecode: 'passed' })
+    }
+  }
   await send('Browser.close')
   console.log(`${report.cases.length} browser scenarios passed; no installer or third-party request.`)
 } finally {
