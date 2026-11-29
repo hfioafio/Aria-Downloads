@@ -1,11 +1,11 @@
 {
- "at": "2026-11-29T03:42:36.296Z",
+ "at": "2026-11-29T13:17:15.390Z",
  "day": "2026-11-29",
  "downloads": {
   "site": {
-   "arm": 4,
+   "arm": 5,
    "intel": 4,
-   "total": 8
+   "total": 9
   },
   "update": {
    "arm": 8,
@@ -28,7 +28,7 @@
  },
  "latest": {
   "tag": "v2.62.2",
-  "site": 5,
+  "site": 6,
   "update": 3,
   "mixed": 0
  },
@@ -38,9 +38,9 @@
    "date": "2026-11-15",
    "pre": false,
    "site": {
-    "arm": 3,
+    "arm": 4,
     "intel": 2,
-    "total": 5
+    "total": 6
    },
    "update": {
     "arm": 2,
