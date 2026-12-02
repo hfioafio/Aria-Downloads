@@ -1,6 +1,6 @@
 {
- "at": "2026-12-01T06:48:25.908Z",
- "day": "2026-12-01",
+ "at": "2026-12-02T04:22:25.748Z",
+ "day": "2026-12-02",
  "downloads": {
   "site": {
    "arm": 5,
@@ -23,7 +23,7 @@
   "update": 1,
   "active": 1,
   "active-day": 0,
-  "owner-update": 4,
+  "owner-update": 6,
   "owner-download": 0
  },
  "latest": {
