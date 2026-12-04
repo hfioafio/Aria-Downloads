@@ -1,16 +1,16 @@
 {
- "at": "2026-12-04T14:44:02.987Z",
+ "at": "2026-12-04T22:28:32.834Z",
  "day": "2026-12-04",
  "downloads": {
   "site": {
-   "arm": 5,
-   "intel": 4,
-   "total": 9
+   "arm": 6,
+   "intel": 5,
+   "total": 11
   },
   "update": {
-   "arm": 10,
-   "intel": 3,
-   "total": 13
+   "arm": 11,
+   "intel": 4,
+   "total": 15
   },
   "mixed": {
    "arm": 101,
@@ -28,8 +28,8 @@
  },
  "latest": {
   "tag": "v2.62.2",
-  "site": 6,
-  "update": 6,
+  "site": 8,
+  "update": 8,
   "mixed": 0
  },
  "rows": [
@@ -38,14 +38,14 @@
    "date": "2026-11-15",
    "pre": false,
    "site": {
-    "arm": 4,
-    "intel": 2,
-    "total": 6
+    "arm": 5,
+    "intel": 3,
+    "total": 8
    },
    "update": {
-    "arm": 4,
-    "intel": 2,
-    "total": 6
+    "arm": 5,
+    "intel": 3,
+    "total": 8
    },
    "mixed": {
     "arm": 0,
