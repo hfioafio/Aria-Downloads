@@ -765,6 +765,41 @@
     "update": 6,
     "mixed": 0
    }
+  },
+  {
+   "at": "2026-12-04T14:44:02.987Z",
+   "day": "2026-12-04",
+   "downloads": {
+    "site": {
+     "arm": 5,
+     "intel": 4,
+     "total": 9
+    },
+    "update": {
+     "arm": 10,
+     "intel": 3,
+     "total": 13
+    },
+    "mixed": {
+     "arm": 101,
+     "intel": 65,
+     "total": 166
+    }
+   },
+   "adoption": {
+    "install": 1,
+    "update": 1,
+    "active": 1,
+    "active-day": 0,
+    "owner-update": 9,
+    "owner-download": 0
+   },
+   "latest": {
+    "tag": "v2.62.2",
+    "site": 6,
+    "update": 6,
+    "mixed": 0
+   }
   }
  ]
 }
