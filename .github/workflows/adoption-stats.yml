@@ -12,6 +12,7 @@ on:
     paths:
       - .github/workflows/adoption-stats.yml
       - tools/adoption_stats.mjs
+      - docs/stats-data.mjs
 
 permissions:
   contents: write

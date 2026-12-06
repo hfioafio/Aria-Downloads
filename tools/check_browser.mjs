@@ -5,11 +5,12 @@ import { createServer } from 'node:http'
 import { readFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve, extname, sep } from 'node:path'
+import { parisDay, summarize } from '../docs/stats-data.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const output = resolve(root, 'work/browser-check')
 await mkdir(output, { recursive: true })
-const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4' }
+const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.mjs': 'text/javascript; charset=utf-8' }
 const server = createServer(async (request, response) => {
   try {
     const path = resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname))
@@ -137,6 +138,69 @@ try {
     assert.equal(guide.caption, lang)
     await capture(`${lang}-390-install-guide`)
     report.cases.push({ name: `${lang}-390-install-guide`, ...guide })
+  }
+  const now = new Date()
+  const prior = new Date(now.getTime() - 86400000)
+  const asset = (name, download_count) => ({ name, download_count })
+  const published = { tag_name: 'v3.0.0', published_at: '2026-01-01', assets: [
+    asset('Aria-Installer-3.0.0-Apple-Silicon.dmg', 8), asset('Aria-Installer-3.0.0-Intel.dmg', 3),
+    asset('Aria-3.0.0-Intel.dmg', 15), asset('Aria-3.0.0-Intel.dmg.sha256', 900)
+  ] }
+  const signals = { tag_name: 'adoption-counter', assets: [asset('install.txt', 1), asset('owner-update.txt', 10)] }
+  const preview = { tag_name: 'v2.9.9-beta', prerelease: true, assets: [asset('Aria-2.9.9-beta-Apple-Silicon.dmg', 7)] }
+  const historical = { tag_name: 'v2.9.8', assets: [asset('Aria-2.9.8-Apple-Silicon.dmg', 2)] }
+  const draft = { ...published, tag_name: 'v3.0.1', draft: true }
+  const pageOne = [published, draft, ...Array.from({ length: 98 }, (_, i) => ({ tag_name: `notes-${i}`, assets: [] }))]
+  const latest = summarize([published, signals, preview, historical], now)
+  const previous = { at: prior.toISOString(), day: parisDay(prior), stableInstaller: 9, adoption: { install: 0 } }
+  await call('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
+    const request = fetch;
+    window.statsRequestCount = 0;
+    window.fetch = async (...args) => {
+      const address = new URL(args[0], location.href);
+      if (address.hostname === 'api.github.com') {
+        window.statsRequestCount++;
+        if (window.statsFail) return new Response(null, {status: 429});
+        return Response.json(address.searchParams.get('page') === '1' ? ${JSON.stringify(pageOne)} : ${JSON.stringify([signals, preview, historical])});
+      }
+      if (address.pathname.endsWith('/history.json')) return Response.json({snapshots:[${JSON.stringify(previous)}]});
+      if (address.pathname.endsWith('/latest.json')) return Response.json(${JSON.stringify(latest)});
+      return request(...args);
+    };
+  })();` })
+  for (const [width, theme] of [[1440, 'light'], [390, 'dark']]) {
+    await call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
+    await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] })
+    await call('Page.navigate', { url: `${base}/docs/stats.html?check=${width}` })
+    await wait(`document.getElementById('installer')?.textContent === '11'`)
+    assert.deepEqual(await evaluate(`['updates','historical','preview','install','owner-update','active-day'].map(id=>document.getElementById(id).textContent)`), ['15', '2', '7', '1', '10', '—'])
+    assert.equal(await evaluate('window.statsRequestCount'), 2)
+    assert.equal(await evaluate(`document.querySelector('#daily tr td').textContent`), '2')
+    assert.equal(await evaluate(`document.querySelector('#daily tr:nth-child(2) td').textContent`), '—')
+    assert.equal(await evaluate(`document.querySelectorAll('#daily tr').length`), 7)
+    assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth + 1`))
+    await capture(`stats-${width}-${theme}`)
+    await click('.period label:last-child')
+    await click('.daily-detail summary')
+    assert.equal(await evaluate(`document.querySelectorAll('#daily tr').length`), 30)
+    assert.ok(await evaluate(`document.querySelector('.daily-detail').open && document.documentElement.scrollWidth <= innerWidth + 1`))
+    await evaluate('window.statsFail = true')
+    await click('#refresh')
+    await wait(`document.getElementById('status').textContent.includes('indisponible')`)
+    assert.equal(await evaluate(`document.getElementById('installer').textContent`), '11')
+    report.cases.push({ name: `stats-${width}-${theme}`, pagination: 2, installer: 11, owner: 10, daily: '7 and 30 days', fallback: 'last snapshot, visibly dated' })
+  }
+  assert.deepEqual(report.errors, [], 'JavaScript errors')
+  assert.deepEqual(report.externalRequests, [], 'Unexpected external requests')
+  if (process.argv.includes('--render-share')) {
+    await call('Emulation.setDeviceMetricsOverride', { width: 1200, height: 630, deviceScaleFactor: 1, mobile: false })
+    for (const lang of ['fr', 'en']) {
+      await call('Page.navigate', { url: `${base}/tools/og/share.html?lang=${lang}` })
+      await wait(`document.readyState === 'complete' && document.querySelector('figure img')?.naturalWidth > 0`)
+      assert.equal(await evaluate('document.documentElement.lang'), lang)
+      assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth && document.documentElement.scrollHeight <= innerHeight`))
+      await capture(`aria-share-${lang}`)
+    }
   }
   if (process.argv.includes('--render-guides')) {
     await call('Emulation.setDeviceMetricsOverride', { width: 1080, height: 1920, deviceScaleFactor: 1, mobile: false })

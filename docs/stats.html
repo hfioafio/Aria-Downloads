@@ -1,364 +1,105 @@
 <!doctype html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Aria — audience réelle</title>
-<meta name="robots" content="noindex,nofollow,noarchive">
-<meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src https://api.github.com https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="color-scheme" content="light dark">
-<link rel="icon" href="favicon.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<style>
-:root{
-  --page:#f5f5f2;--surface:#fff;--surface-2:#efefec;--ink:#111214;--ink-2:#4f5057;--ink-3:#7c7d84;
-  --line:rgba(17,18,20,.10);--line-strong:rgba(17,18,20,.18);
-  --blue:#0a6fe0;--green:#1d8a4e;--amber:#a35f00;--owner:#6b4fd8;
-  --shadow:0 12px 36px rgba(16,17,24,.07);
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme:dark){:root{
-  --page:#0a0b0d;--surface:#141519;--surface-2:#1c1e23;--ink:#f4f4f6;--ink-2:#b4b5bc;--ink-3:#868790;
-  --line:rgba(255,255,255,.09);--line-strong:rgba(255,255,255,.17);
-  --blue:#4ea3ff;--green:#3fc47a;--amber:#f0a73a;--owner:#a892ff;
-  --shadow:0 16px 44px rgba(0,0,0,.3);color-scheme:dark;}}
-*{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--page);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;line-height:1.5;font-size:16px;padding-bottom:56px}
-.shell{width:min(calc(100% - 32px),1040px);margin-inline:auto}
-header{padding:28px 0 18px}
-.top{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;justify-content:space-between}
-h1{font-size:clamp(24px,4vw,30px);letter-spacing:-.02em;font-weight:680}
-h2{font-size:18px;font-weight:650;letter-spacing:-.01em;margin:36px 0 6px}
-.lead{color:var(--ink-2);font-size:15px;max-width:62ch;margin-top:6px}
-.fresh{display:flex;align-items:center;gap:8px;color:var(--ink-3);font-size:13px;margin-top:10px}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--green);flex:none}
-.dot.stale{background:var(--amber)}
-button{font:inherit;font-size:15px;font-weight:600;color:var(--ink);background:var(--surface);border:1px solid var(--line-strong);border-radius:12px;min-height:44px;padding:0 16px;cursor:pointer}
-button:hover{border-color:var(--ink-3)}
-button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-.sub{color:var(--ink-3);font-size:14px;max-width:70ch}
-.grid{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr));margin-top:14px}
-@media (min-width:860px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);min-width:0}
-.card .n{display:block;font-size:clamp(30px,6vw,40px);font-weight:700;letter-spacing:-.03em;line-height:1.05;font-variant-numeric:tabular-nums}
-.card .n.zero{color:var(--ink-3)}
-.card .k{display:block;font-size:14px;font-weight:600;margin-top:6px}
-.card .d{display:block;font-size:13px;color:var(--ink-3);margin-top:4px}
-.card .delta{display:inline-block;font-size:13px;font-weight:600;color:var(--green);margin-top:6px}
-.card .delta.flat{color:var(--ink-3);font-weight:500}
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow);margin-top:14px}
-.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--ink-2);margin-bottom:10px}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.chart{width:100%;height:auto;display:block;overflow:visible}
-.chart text{fill:var(--ink-3);font-size:11px;font-family:var(--sans)}
-.note{font-size:13px;color:var(--ink-3);margin-top:10px}
-.owner{border-color:color-mix(in srgb,var(--owner) 35%,transparent)}
-.owner .n{color:var(--owner)}
-.tabwrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:14px;border:1px solid var(--line);border-radius:18px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}
-th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{font-weight:600;color:var(--ink-2);font-size:13px}
-td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
-tr:last-child td{border-bottom:0}
-.muted{color:var(--ink-3)}
-details{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:4px 16px}
-summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
-details ul{padding:0 0 14px 18px;color:var(--ink-2);font-size:14px}
-details li{margin:6px 0}
-@media (prefers-reduced-motion:no-preference){.card,.panel{transition:border-color .2s}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aria · Téléchargements et usage</title>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="favicon.png">
+  <link rel="stylesheet" href="stats.css">
+  <script type="module" src="stats.mjs"></script>
 </head>
 <body>
-<div class="shell">
-<header>
-  <div class="top">
-    <h1>Aria — audience réelle</h1>
-    <button id="refresh" type="button">Actualiser</button>
-  </div>
-  <p class="lead">Les personnes qui téléchargent et utilisent Aria. Ton Mac, tes mises à jour et les lancements de test automatiques sont retirés à la source : ils n’apparaissent dans aucun chiffre ci-dessous.</p>
-  <p class="fresh" id="fresh" role="status" aria-live="polite"><span class="dot stale"></span>Lecture des compteurs…</p>
-</header>
+  <header class="top">
+    <div class="shell top-inner">
+      <a class="brand" href="./"><img src="favicon.png" alt="" width="26" height="26">Aria</a>
+      <a class="quiet-link" href="https://github.com/hfioafio/Aria-Downloads/releases">Versions GitHub ↗</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="page-title">
+      <div>
+        <h1>Téléchargements et usage</h1>
+        <p id="status" role="status">Lecture des compteurs GitHub…</p>
+      </div>
+      <button id="refresh" type="button">Actualiser</button>
+    </div>
 
-<main>
-  <h2>Utilisateurs</h2>
-  <p class="sub">Signaux envoyés par l’app elle-même, sans identifiant. Un Mac n’est compté actif que s’il a vraiment transcrit quelque chose.</p>
-  <div class="grid" id="people"></div>
+    <div class="overview">
+      <section class="feature" aria-labelledby="installer-label">
+        <h2 id="installer-label">DMG d’installation</h2>
+        <p id="installer" class="hero-number">—</p>
+        <p>Demandes GitHub pour les fichiers proposés sur le site. Les liens directs, essais et téléchargements répétés peuvent aussi y contribuer.</p>
+        <dl class="hardware">
+          <div><dt>Apple Silicon</dt><dd id="arm">—</dd></div>
+          <div><dt>Intel</dt><dd id="intel">—</dd></div>
+        </dl>
+      </section>
+      <section class="panel breakdown" aria-labelledby="other-label">
+        <h2 id="other-label">Autres fichiers publics</h2>
+        <dl class="metric-list">
+          <div><dt>DMG de mise à jour <small>Compteur brut, essais et mainteneur possibles</small></dt><dd id="updates">—</dd></div>
+          <div><dt>Anciens DMG stables <small>Installation et mise à jour sur le même fichier</small></dt><dd id="historical">—</dd></div>
+          <div><dt>Préversions <small>Téléchargements publics des versions d’essai</small></dt><dd id="preview">—</dd></div>
+        </dl>
+      </section>
+    </div>
 
-  <h2>Téléchargements</h2>
-  <p class="sub">Fichiers DMG récupérés sur GitHub. Un téléchargement n’est pas une personne : robots et essais en font partie.</p>
-  <div class="grid" id="downloads"></div>
+    <section class="panel activity" aria-labelledby="activity-label">
+      <div class="section-title">
+        <div><h2 id="activity-label">Évolution quotidienne</h2><p id="chart-caption">Écarts entre relevés consécutifs, heure de Paris.</p></div>
+        <fieldset class="period" aria-label="Période affichée">
+          <label><input type="radio" name="period" value="7" checked><span>7 jours</span></label>
+          <label><input type="radio" name="period" value="30"><span>30 jours</span></label>
+        </fieldset>
+      </div>
+      <div class="chart" id="chart" aria-hidden="true"></div>
+      <details class="daily-detail">
+        <summary>Voir les relevés par jour</summary>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Relevés par jour">
+          <table><thead><tr><th scope="col">Date</th><th scope="col">DMG d’installation</th><th scope="col">Premières ouvertures</th><th scope="col">Jours avec dictée</th></tr></thead><tbody id="daily"></tbody></table>
+        </div>
+      </details>
+    </section>
 
-  <h2>Évolution jour par jour</h2>
-  <div class="panel">
-    <div class="legend" id="legend"></div>
-    <svg class="chart" id="chart" viewBox="0 0 720 200" role="img" aria-label="Évolution quotidienne"></svg>
-    <p class="note" id="chartNote"></p>
-  </div>
+    <div class="overview lower">
+      <section class="panel breakdown" aria-labelledby="usage-label">
+        <h2 id="usage-label">Signaux d’usage d’Aria</h2>
+        <dl class="metric-list">
+          <div><dt>Premières ouvertures signalées</dt><dd id="install">—</dd></div>
+          <div><dt>Mises à jour ouvertes</dt><dd id="update">—</dd></div>
+          <div><dt>Jours avec une dictée réussie</dt><dd id="active-day">—</dd></div>
+        </dl>
+        <p>Les signaux reconnus du Mac du mainteneur sont comptés à part. La mesure dépend du réglage d’Aria et peut rejouer une demande réseau.</p>
+      </section>
+      <section class="panel breakdown" aria-labelledby="source-label">
+        <h2 id="source-label">Provenance et mainteneur</h2>
+        <p>GitHub fournit un total par fichier. Les pays, les liens d’origine (YouTube, TikTok, annuaires) et le nombre de personnes restent inconnus.</p>
+        <dl class="metric-list">
+          <div><dt>Mises à jour signalées par le Mac du mainteneur</dt><dd id="owner-update">—</dd></div>
+          <div><dt>Demandes de DMG signalées par le mainteneur</dt><dd id="owner-download">—</dd></div>
+        </dl>
+        <p>Les téléchargements manuels et les requêtes sans signal restent dans les totaux bruts. Aucun total net n’est établi.</p>
+      </section>
+    </div>
 
-  <h2>Ton Mac, compté à part</h2>
-  <p class="sub">Ces nombres ne sont additionnés à rien : ils servent seulement à retirer tes propres téléchargements.</p>
-  <div class="grid" id="owner"></div>
-
-  <h2>Par version</h2>
-  <div class="tabwrap">
-    <table>
-      <thead><tr><th scope="col">Version</th><th scope="col">Publiée</th><th scope="col" class="num">Depuis le site</th><th scope="col" class="num">Mises à jour</th><th scope="col" class="num">Anciens DMG</th><th scope="col" class="num">Total</th></tr></thead>
-      <tbody id="versions"><tr><td colspan="6" class="muted">Chargement…</td></tr></tbody>
-    </table>
-  </div>
-
-  <details>
-    <summary>Comment ces chiffres sont obtenus</summary>
-    <ul>
-      <li><strong>Installations neuves</strong> : la première ouverture d’Aria sur un Mac sans données Aria. Une mise à jour n’est jamais comptée comme installation.</li>
-      <li><strong>Macs actifs</strong> : chaque Mac compte au plus une fois par semaine, et seulement s’il a transcrit un texte. Les jours d’usage comptent au plus une fois par jour et par Mac.</li>
-      <li><strong>Ton Mac</strong> : Aria reconnaît le Mac du propriétaire ; il n’envoie que ses propres signaux, dans des fichiers à part. Chaque DMG qu’il télécharge (mise à jour intégrée ou script d’installation) est signalé et retranché des mises à jour.</li>
-      <li><strong>Tests</strong> : les lancements de contrôle (GitHub, banc local) et les copies de développement n’envoient rien.</li>
-      <li><strong>Historique</strong> : un relevé automatique des compteurs publics est fait chaque heure sur GitHub, sans rien collecter d’autre. Le retranchement de tes DMG commence le 21 novembre 2026 ; avant, ils restent mêlés aux mises à jour.</li>
-      <li><strong>Aucune donnée personnelle</strong> : ni texte, ni adresse, ni identifiant. GitHub n’expose qu’un total par fichier. Une réponse réseau perdue peut rejouer un signal : ce sont des ordres de grandeur fiables, pas un registre nominatif.</li>
-    </ul>
-  </details>
-</main>
-</div>
-
-<script>
-(function () {
-  'use strict';
-  var REPO = 'hfioafio/Aria-Downloads';
-  var HISTORY = 'https://raw.githubusercontent.com/' + REPO + '/stats-data/history.json';
-  var OWNER_COUNTER_SINCE = '2026-11-21';
-  var DAY = 86400000;
-  var el = function (id) { return document.getElementById(id); };
-  var nf = new Intl.NumberFormat('fr-FR');
-  var fmt = function (n) { return nf.format(n); };
-  var parisDayFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' });
-  function parisDay(date) { return parisDayFmt.format(date); }
-  function count(asset) { var v = Number(asset && asset.download_count); return isFinite(v) && v > 0 ? v : 0; }
-  function arm(name) { return /Apple-Silicon|arm64/i.test(name); }
-
-  function summarize(releases) {
-    var downloads = { site: 0, update: 0, mixed: 0, siteArm: 0, siteIntel: 0 };
-    var rows = [];
-    var adoption = {};
-    releases.forEach(function (r) {
-      var assets = r.assets || [];
-      if (r.tag_name === 'adoption-counter') {
-        assets.forEach(function (a) { adoption[a.name.replace(/\.txt$/, '')] = count(a); });
-        return;
-      }
-      var dmg = assets.filter(function (a) { return /\.dmg$/i.test(a.name || ''); });
-      if (!dmg.length) return;
-      var hasInstaller = dmg.some(function (a) { return /^Aria-Installer-/.test(a.name); });
-      var row = { tag: r.tag_name, date: String(r.published_at || '').slice(0, 10), pre: r.prerelease === true || /preview|beta|rc/i.test(r.tag_name || ''), site: 0, update: 0, mixed: 0 };
-      dmg.forEach(function (a) {
-        var n = count(a);
-        if (!hasInstaller) { row.mixed += n; downloads.mixed += n; }
-        else if (/^Aria-Installer-/.test(a.name)) { row.site += n; downloads.site += n; if (arm(a.name)) downloads.siteArm += n; else downloads.siteIntel += n; }
-        else { row.update += n; downloads.update += n; }
-      });
-      rows.push(row);
-    });
-    rows.sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-    ['install', 'update', 'active', 'active-day', 'owner-update', 'owner-download'].forEach(function (k) { if (!(k in adoption)) adoption[k] = 0; });
-    return { downloads: downloads, adoption: adoption, rows: rows };
-  }
-
-  /* Valeur d'un compteur à la fin d'un jour de Paris : dernier relevé de ce jour ou d'avant. */
-  function seriesValue(snapshots, day, pick) {
-    var value = null;
-    for (var i = 0; i < snapshots.length; i++) {
-      if (snapshots[i].day <= day) value = pick(snapshots[i]);
-      else break;
-    }
-    return value;
-  }
-
-  function flatten(snapshot) {
-    var a = snapshot.adoption || {}, d = snapshot.downloads || {};
-    return {
-      day: snapshot.day,
-      install: a.install || 0, active: a.active || 0, activeDay: a['active-day'] || 0,
-      update: a.update || 0, ownerDownload: a['owner-download'] || 0, ownerUpdate: a['owner-update'] || 0,
-      site: (d.site && d.site.total) || 0, updateDmg: (d.update && d.update.total) || 0
-    };
-  }
-
-  function dayList(fromDay, toDay) {
-    var out = [];
-    var t = Date.parse(fromDay + 'T12:00:00Z'), end = Date.parse(toDay + 'T12:00:00Z');
-    while (t <= end && out.length < 400) { out.push(new Date(t).toISOString().slice(0, 10)); t += DAY; }
-    return out;
-  }
-
-  function weekStartDay(now) {
-    var d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate()));
-    var weekday = d.getUTCDay() || 7;
-    d.setUTCDate(d.getUTCDate() - (weekday - 1));
-    return d.toISOString().slice(0, 10);
-  }
-
-  function shift(day, days) { return new Date(Date.parse(day + 'T12:00:00Z') + days * DAY).toISOString().slice(0, 10); }
-
-  function card(box, value, label, detail, delta, extraClass) {
-    var c = document.createElement('div');
-    c.className = 'card' + (extraClass ? ' ' + extraClass : '');
-    var n = document.createElement('span'); n.className = 'n' + (value === 0 ? ' zero' : ''); n.textContent = value === null ? '—' : fmt(value);
-    var k = document.createElement('span'); k.className = 'k'; k.textContent = label;
-    c.appendChild(n); c.appendChild(k);
-    if (delta !== undefined && delta !== null) {
-      var s = document.createElement('span'); s.className = 'delta' + (delta.value > 0 ? '' : ' flat');
-      s.textContent = (delta.value > 0 ? '+' + fmt(delta.value) : 'aucun') + ' ' + delta.label;
-      c.appendChild(s);
-    }
-    if (detail) { var d = document.createElement('span'); d.className = 'd'; d.textContent = detail; c.appendChild(d); }
-    box.appendChild(c);
-  }
-
-  function render(live, history) {
-    var now = new Date();
-    var today = parisDay(now);
-    var current = flatten({ day: today, adoption: live.adoption, downloads: { site: { total: live.downloads.site }, update: { total: live.downloads.update } } });
-    var snaps = (history && history.snapshots ? history.snapshots : []).map(flatten);
-    snaps.push(current);
-    var valueAt = function (day, key) { var v = seriesValue(snaps, day, function (s) { return s[key]; }); return v === null ? null : v; };
-    var since = function (day, key) { var past = valueAt(day, key); return past === null ? null : Math.max(0, current[key] - past); };
-    var first = snaps[0].day;
-    var weekStart = weekStartDay(now);
-    var beforeWeek = shift(weekStart, -1);
-    var week = since(beforeWeek, 'active');
-    var weekKnown = beforeWeek >= first;
-    var sevenAgo = shift(today, -7);
-    var thirtyAgo = shift(today, -30);
-    var d7 = function (key) { return sevenAgo >= first ? since(sevenAgo, key) : null; };
-    var firstLabel = 'depuis le ' + new Date(first + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-    /* Écart sur 7 jours, ou depuis le premier relevé tant que l'historique est plus court. */
-    var recent = function (key) {
-      return sevenAgo >= first ? { value: since(sevenAgo, key), label: 'en 7 jours' } : { value: Math.max(0, current[key] - snaps[0][key]), label: firstLabel };
-    };
-
-    var people = el('people'); people.innerHTML = '';
-    card(people, current.install, 'installations neuves', 'Premières ouvertures d’Aria, depuis le début', recent('install'));
-    card(people, weekKnown ? week : current.active, weekKnown ? 'Macs actifs cette semaine' : 'Mac-semaines actives', weekKnown ? 'Au moins une transcription depuis lundi' : 'Total depuis le début (historique trop court pour cette semaine)');
-    card(people, d7('activeDay') === null ? current.activeDay : d7('activeDay'), d7('activeDay') === null ? 'jours d’usage au total' : 'jours d’usage en 7 jours', 'Un Mac qui transcrit un jour donné compte 1');
-    card(people, current.update, 'mises à jour installées', 'Ouvertures d’une nouvelle version sur d’autres Mac', recent('update'));
-
-    var downloads = el('downloads'); downloads.innerHTML = '';
-    card(downloads, live.downloads.site, 'depuis le site', 'Apple Silicon ' + fmt(live.downloads.siteArm) + ' · Intel ' + fmt(live.downloads.siteIntel), recent('site'));
-    var ownerSince = valueAt(shift(OWNER_COUNTER_SINCE, -1), 'updateDmg');
-    var cleanUpdates = ownerSince === null ? null : Math.max(0, current.updateDmg - ownerSince - current.ownerDownload);
-    card(downloads, cleanUpdates, 'DMG de mise à jour d’autres Mac', 'Depuis le 21/11/2026, tes DMG retirés');
-    card(downloads, live.downloads.update, 'DMG de mise à jour, brut', 'Depuis la 2.61.0, toi compris avant le 21/11');
-    card(downloads, live.downloads.mixed, 'anciens DMG (avant 2.61)', 'Site et mises à jour mélangés, essais compris');
-
-    var owner = el('owner'); owner.innerHTML = '';
-    card(owner, current.ownerUpdate, 'mises à jour de ton Mac', 'Nouvelles versions ouvertes chez toi', null, 'owner');
-    card(owner, current.ownerDownload, 'DMG téléchargés par ton Mac', 'Retranchés des mises à jour depuis le 21/11', null, 'owner');
-
-    drawChart(snaps, first > thirtyAgo ? first : thirtyAgo, today);
-
-    var tb = el('versions'); tb.innerHTML = '';
-    live.rows.slice(0, 20).forEach(function (r) {
-      var tr = document.createElement('tr');
-      var when = r.date ? new Date(r.date + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
-      var cells = [
-        '<strong>' + r.tag.replace(/[<>&]/g, '') + '</strong>' + (r.pre ? ' <span class="muted">préversion</span>' : ''),
-        when, r.mixed && !r.site && !r.update ? '—' : fmt(r.site), r.mixed && !r.site && !r.update ? '—' : fmt(r.update), r.mixed ? fmt(r.mixed) : '—', '<strong>' + fmt(r.site + r.update + r.mixed) + '</strong>'
-      ];
-      tr.innerHTML = cells.map(function (c, i) { return '<td' + (i > 1 ? ' class="num"' : '') + '>' + c + '</td>'; }).join('');
-      tb.appendChild(tr);
-    });
-
-    var span = Math.max(1, Math.round((Date.parse(today) - Date.parse(first)) / DAY));
-    el('fresh').innerHTML = '<span class="dot"></span>À jour à ' + now.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) +
-      ' · historique de ' + span + ' jour' + (span > 1 ? 's' : '') + ' · actualisation toutes les 5 minutes';
-  }
-
-  var SERIES = [
-    { key: 'site', label: 'Téléchargements depuis le site', color: 'var(--blue)' },
-    { key: 'install', label: 'Installations neuves', color: 'var(--green)' },
-    { key: 'activeDay', label: 'Jours d’usage', color: 'var(--amber)' }
-  ];
-
-  function drawChart(snaps, fromDay, toDay) {
-    var days = dayList(fromDay, toDay);
-    var legend = el('legend');
-    legend.innerHTML = SERIES.map(function (s) { return '<span><i style="background:' + s.color + '"></i>' + s.label + '</span>'; }).join('');
-    var data = days.map(function (day) {
-      var prev = shift(day, -1);
-      var out = { day: day };
-      SERIES.forEach(function (s) {
-        var a = seriesValue(snaps, day, function (x) { return x[s.key]; });
-        var b = seriesValue(snaps, prev, function (x) { return x[s.key]; });
-        out[s.key] = a === null || b === null ? 0 : Math.max(0, a - b);
-      });
-      return out;
-    });
-    var max = 1;
-    data.forEach(function (d) { SERIES.forEach(function (s) { if (d[s.key] > max) max = d[s.key]; }); });
-    var node = el('chart');
-    var W = Math.max(300, Math.round(node.getBoundingClientRect().width) || 720), H = 200, top = 10, bottom = 26, left = 26;
-    node.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
-    var plotH = H - top - bottom, plotW = W - left;
-    var slot = plotW / Math.max(1, data.length);
-    var bar = Math.max(2, Math.min(14, (slot - 4) / SERIES.length));
-    var svg = '';
-    var ticks = max <= 4 ? max : 4;
-    for (var t = 0; t <= ticks; t++) {
-      var v = Math.round((max * t) / ticks);
-      var y = top + plotH - (v / max) * plotH;
-      svg += '<line x1="' + left + '" x2="' + W + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="var(--line)"/>';
-      svg += '<text x="0" y="' + (y + 4).toFixed(1) + '">' + v + '</text>';
-    }
-    var total = 0;
-    data.forEach(function (d, i) {
-      var x0 = left + i * slot + (slot - bar * SERIES.length) / 2;
-      SERIES.forEach(function (s, j) {
-        var v = d[s.key]; total += v;
-        if (!v) return;
-        var h = (v / max) * plotH;
-        svg += '<rect x="' + (x0 + j * bar).toFixed(1) + '" y="' + (top + plotH - h).toFixed(1) + '" width="' + (bar - 1).toFixed(1) + '" height="' + h.toFixed(1) + '" rx="2" fill="' + s.color + '"><title>' + d.day + ' — ' + s.label + ' : ' + v + '</title></rect>';
-      });
-      var every = Math.ceil(data.length / Math.max(2, Math.floor(W / 90)));
-      if (i % every === 0 || i === data.length - 1) {
-        var label = new Date(d.day + 'T12:00:00Z').toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' });
-        svg += '<text x="' + (left + i * slot + slot / 2).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + label + '</text>';
-      }
-    });
-    el('chart').innerHTML = svg;
-    el('chart').setAttribute('aria-label', 'Évolution quotidienne du ' + fromDay + ' au ' + toDay + ' : ' + total + ' événements au total');
-    el('chartNote').textContent = total
-      ? 'Chaque barre est l’écart entre deux relevés quotidiens. Survolez ou touchez une barre pour son détail.'
-      : 'Aucun téléchargement depuis le site, aucune installation et aucun jour d’usage sur cette période.';
-  }
-
-  function fail(message) {
-    el('fresh').innerHTML = '<span class="dot stale"></span>' + message;
-  }
-
-  var busy = false;
-  function refresh() {
-    if (busy) return;
-    busy = true;
-    var opts = { headers: { accept: 'application/vnd.github+json' }, cache: 'no-store' };
-    var releases = fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100', opts).then(function (r) {
-      if (!r.ok) throw new Error(r.status === 403 || r.status === 429 ? 'Quota de lecture GitHub atteint : nouvel essai dans quelques minutes.' : 'GitHub a répondu ' + r.status + '.');
-      return r.json();
-    });
-    var history = fetch(HISTORY, { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    Promise.all([releases, history]).then(function (res) {
-      render(summarize(Array.isArray(res[0]) ? res[0] : []), res[1]);
-    }).catch(function (e) { fail(e && e.message ? e.message : 'Lecture impossible.'); })
-      .then(function () { busy = false; });
-  }
-
-  el('refresh').addEventListener('click', refresh);
-  document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
-  refresh();
-  setInterval(function () { if (!document.hidden) refresh(); }, 300000);
-})();
-</script>
+    <details class="panel disclosure">
+      <summary>Compteurs par version</summary>
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Compteurs par version">
+        <table><thead><tr><th scope="col">Version</th><th scope="col">Publiée</th><th scope="col">Installation</th><th scope="col">Mise à jour</th><th scope="col">Mixte</th></tr></thead><tbody id="releases"></tbody></table>
+      </div>
+    </details>
+    <details class="panel disclosure">
+      <summary>Méthode de comptage</summary>
+      <ul>
+        <li>Les totaux additionnent les compteurs GitHub des DMG Aria encore publiés. Les brouillons privés, signatures et fichiers d’empreinte sont exclus.</li>
+        <li>Le tableau quotidien compare deux jours consécutifs renseignés. Une baisse de compteur ou un jour manquant apparaît comme une donnée indisponible. Le relevé du jour reste partiel.</li>
+        <li>Les signaux d’usage proviennent de fichiers vides demandés par l’application. Une première ouverture signalée peut suivre la création d’un nouveau profil. Le signal historique hebdomadaire a aussi compté des lancements sans dictée.</li>
+      </ul>
+    </details>
+  </main>
 </body>
 </html>
