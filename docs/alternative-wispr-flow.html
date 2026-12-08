@@ -76,32 +76,25 @@
         <small>macOS 11 ou plus récent · aucun compte à créer pour commencer</small>
       </div>
 
-      <h2>Le tableau, sans détour</h2>
-      <div class="table-wrap" role="region" tabindex="0" aria-label="Le tableau, sans détour">
+      <h2 id="comparison">Quelles différences au quotidien ?</h2>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
         <table>
-          <thead><tr><th scope="col"><span class="visually-hidden">Critère</span></th><th scope="col">Aria</th><th scope="col">Wispr Flow</th></tr></thead>
+          <thead><tr><th scope="col">Usage</th><th scope="col">Aria sur Mac</th><th scope="col">Wispr Flow</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><strong>Offre gratuite</strong></th><td>2 000 mots / semaine</td><td>Consulter le quota actuel sur le site officiel</td></tr>
-            <tr><th scope="row"><strong>Offre payante</strong></th><td>Achat Pro fermé pendant la bêta</td><td>Consulter les tarifs officiels</td></tr>
-            <tr><th scope="row"><strong>Avant de choisir</strong></th><td>Essayer le quota gratuit</td><td>Vérifier formule et facturation</td></tr>
-            <tr><th scope="row"><strong>Traitement local de la voix</strong></th><td class="yes">Oui, avec un modèle téléchargé ; contrôles de quota/licence possibles en ligne</td><td class="no">Vérifier les conditions réseau du service</td></tr>
-            <tr><th scope="row"><strong>Où l’audio est traité</strong></th><td>Sur le Mac en Local ; par le service fourni par Aria en Automatique</td><td>Consulter la politique de confidentialité actuelle</td></tr>
-            <tr><th scope="row"><strong>Écrit dans n'importe quelle app</strong></th><td class="yes">Oui</td><td class="yes">Oui</td></tr>
-            <tr><th scope="row"><strong>Option en ligne</strong></th><td class="yes">Automatique, fourni pendant la bêta sans clé, avec limites</td><td class="no">Service intégré ; voir les offres actuelles</td></tr>
-            <tr><th scope="row"><strong>Transcription de fichiers audio et vidéo</strong></th><td class="yes">Oui</td><td>Notes de réunion, pas des fichiers quelconques</td></tr>
-            <tr><th scope="row"><strong>Identification des locuteurs</strong></th><td class="yes">Oui, en local</td><td>Dans les notes de réunion</td></tr>
-            <tr><th scope="row"><strong>Dictionnaire personnel</strong></th><td class="yes">Oui, appris de vos corrections</td><td class="yes">Oui</td></tr>
-            <tr><th scope="row"><strong>Plateformes</strong></th><td>macOS uniquement</td><td>macOS, Windows, iOS, Android</td></tr>
-            <tr><th scope="row"><strong>Compte obligatoire</strong></th><td>Aucun compte pour installer et dicter</td><td>Oui</td></tr>
-            <tr><th scope="row"><strong>Fonctions équipe et conformité</strong></th><td class="no">Non</td><td class="yes">SSO, SOC 2, HIPAA</td></tr>
+            <tr><th scope="row">Traitement de la voix</th><td>Téléchargez un modèle pour transcrire sur le Mac. Le mode Automatique utilise un service en ligne.</td><td>La dictée est traitée en ligne. La conservation des données se règle séparément.</td></tr>
+            <tr><th scope="row">Noms et corrections</th><td>Dictionnaire personnel pour les noms propres et les corrections récurrentes.</td><td>Dictionnaire personnel enrichi par les corrections ou par ajout manuel.</td></tr>
+            <tr><th scope="row">Formule répétée</th><td>Une phrase déclenche un texte enregistré, avec ses retours à la ligne.</td><td>Les raccourcis peuvent aussi insérer du texte mis en forme, des listes et des liens dans les apps compatibles.</td></tr>
+            <tr><th scope="row">Style du texte</th><td>Mise en forme fidèle, avec des transformations au choix comme E-mail ou Points clés.</td><td>Styles par catégorie, par exemple messages personnels, conversations professionnelles ou e-mails.</td></tr>
+            <tr><th scope="row">Fichiers et réunions</th><td>Ouvrez un fichier audio ou vidéo, ou démarrez la transcription d’une réunion sur le Mac.</td><td>Notetaker enregistre les réunions et produit une transcription et un résumé selon les accès du compte.</td></tr>
+            <tr><th scope="row">Appareils et partage</th><td>Mac. Vos raccourcis personnels restent sur l’appareil.</td><td>Mac, Windows, iOS et Android. Certaines offres d’équipe permettent de partager les raccourcis.</td></tr>
+            <tr><th scope="row">Usage gratuit</th><td>2 000 mots par semaine en bêta publique. Les achats Pro sont actuellement fermés.</td><td>Quota de dictée hebdomadaire gratuit. L’offre Pro permet la dictée illimitée.</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:14.5px;color:var(--ink-3)">Consultez les tarifs et quotas actuels sur <a href="https://wisprflow.ai/pricing" rel="nofollow">wisprflow.ai/pricing</a> avant de décider.</p>
+      <p><small>Comparatif vérifié le 8 décembre 2026 à partir de la documentation Wispr sur <a href="https://docs.wisprflow.ai/articles/5784437944-create-and-use-snippets">les raccourcis</a>, <a href="https://docs.wisprflow.ai/articles/2368263928-how-to-setup-flow-styles">les styles</a>, <a href="https://docs.wisprflow.ai/articles/3467817258-security-and-compliance-faq">le traitement des données</a>, <a href="https://docs.wisprflow.ai/articles/3665250541-Getting-started-with-Notetaker">Notetaker</a>, <a href="https://wisprflow.ai/pricing">les offres</a>.</small></p>
 
-      <h2>Comparer l’offre réellement disponible</h2>
-      <p>Comparez le quota gratuit, les conditions de l’offre payante et les fonctions utiles à votre travail. Un ancien prix mensuel ou un coût calculé sur plusieurs années ne remplace pas la lecture des conditions actuelles.</p>
-      <p>L’offre gratuite d’Aria permet de tester la dictée dans vos propres applications. Elle n’offre pas de mots illimités : la limite est de 2 000 mots par semaine, pour la dictée et la transcription.</p>
+      <h2>Essayez la même phrase dans les deux apps</h2>
+      <p>Enregistrez « ma formule de fin » comme raccourci pour « Merci pour votre temps. Je vous envoie le compte rendu demain. » Dictez la phrase de déclenchement dans un brouillon de mail. Dans Aria, ouvrez Dictionnaire puis Raccourcis. Dans Flow, ouvrez Snippets. Vérifiez les mots, les retours à la ligne et la ponctuation dans l’app où vous écrivez.</p>
 
       <h2>Choisir où la voix est traitée</h2>
       <p>Le lieu de traitement compte si vous dictez des informations confidentielles. Pour chaque service, vérifiez la politique de confidentialité et les conditions réseau au lieu de déduire le traitement de son seul nom commercial.</p>
@@ -119,7 +112,6 @@
         <p>Cette page ne vaudrait rien si elle prétendait qu'Aria gagne partout. Prenez Wispr Flow si :</p>
         <ul>
           <li><strong>Vous n'êtes pas uniquement sur Mac.</strong> Wispr Flow existe sur Windows, iOS et Android. Aria est macOS uniquement, sans application téléphone.</li>
-          <li><strong>Il vous faut des documents de conformité.</strong> SSO, SOC 2 Type II, HIPAA : Aria n'a rien de tout ça et ne prétendra pas le contraire.</li>
           <li><strong>Vous cherchez un service pour une équipe.</strong> Comparez les conditions de support et d’administration ; Aria est une application indépendante en bêta.</li>
           <li><strong>Vous voulez un installeur entièrement notarisé aujourd'hui.</strong> Aria est signée avec une identité stable mais pas encore notarisée par Apple : la première ouverture demande un passage par Réglages Système → Confidentialité et sécurité → Ouvrir quand même.</li>
         </ul>

@@ -182,7 +182,7 @@ def check(live=False):
         # Utiliser les certificats système disponibles en conservant la vérification TLS.
         system_ca = Path("/etc/ssl/cert.pem")
         context = ssl.create_default_context(cafile=str(system_ca) if system_ca.is_file() else None)
-        for name in indexed + ["sitemap.xml", "pages.css", "aria-video-fr.jpg", "aria-video-en.jpg"]:
+        for name in indexed + ["sitemap.xml", "pages.css", "home.css", "aria-video-fr.jpg", "aria-video-en.jpg"]:
             url = BASE + ("" if name == "index.html" else name)
             request = Request(url, headers={"Cache-Control": "no-cache"})
             try:

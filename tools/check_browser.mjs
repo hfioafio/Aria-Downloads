@@ -53,7 +53,7 @@ try {
       clearTimeout(entry.timeout); pending.delete(message.id)
       message.error ? entry.reject(Error(message.error.message)) : entry.done(message.result)
     }
-    if (message.method === 'Runtime.exceptionThrown') report.errors.push(message.params.exceptionDetails.text)
+    if (message.method === 'Runtime.exceptionThrown') report.errors.push(message.params.exceptionDetails.exception?.description || message.params.exceptionDetails.text)
     if (message.method === 'Network.requestWillBeSent') {
       const url = message.params.request.url
       if (/^https?:/.test(url) && !url.startsWith(base)) report.externalRequests.push(url)
@@ -104,6 +104,12 @@ try {
     assert.ok(await evaluate(`document.documentElement.scrollWidth<=innerWidth+1`), `${name}: horizontal overflow`)
     assert.match(await evaluate(`document.querySelector('.hero-offer').innerText`), lang === 'fr' ? /2\s*000/ : /2,000/)
     await capture(name + '-home')
+    await click('label[for="case-note"]')
+    assert.ok(await evaluate(`document.querySelector('#case-note').checked && document.querySelector('#sample-note').checkVisibility()`))
+    await call('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
+    await call('Input.dispatchKeyEvent', { type: 'keyUp', key: 'ArrowRight', code: 'ArrowRight', windowsVirtualKeyCode: 39 })
+    assert.ok(await evaluate(`document.querySelector('#case-shortcut').checked && document.querySelector('#sample-shortcut').checkVisibility() && !document.querySelector('#sample-note').checkVisibility()`))
+    assert.equal(await evaluate(`document.querySelector('#sample-shortcut .sample-result p').innerText`), lang === 'fr' ? 'Merci pour votre retour.\nÀ bientôt,' : 'Thank you for getting back to me.\nBest wishes,')
     await click('.hero-actions .button-primary')
     await wait(`location.hash===${JSON.stringify(lang === 'fr' ? '#telecharger' : '#download')}`)
     await click('.download-help summary')
@@ -124,6 +130,17 @@ try {
     await click(lang === 'fr' ? '[data-theme-choice="dark"]' : '[data-theme-choice="light"]')
     assert.equal(await evaluate(`document.documentElement.dataset.theme`), lang === 'fr' ? 'dark' : 'light')
     report.cases.push({ name, links, overflow: false, dialog: 'opened and closed with Escape', theme: 'system and manual verified' })
+  }
+  for (const [width, platform, architecture, expected] of [[320, 'macOS', 'arm', 'arm64'], [850, 'macOS', 'x86', 'x64'], [851, 'macOS', '', null], [1024, 'Windows', 'x86', null]]) {
+    await call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
+    const { identifier } = await call('Page.addScriptToEvaluateOnNewDocument', { source: `Object.defineProperty(navigator,'userAgentData',{value:{getHighEntropyValues:async()=>(${JSON.stringify({platform, architecture})})}})` })
+    await call('Page.navigate', { url: `${base}/docs/index.html?width=${width}` })
+    await wait("document.readyState==='complete' && document.querySelector('.hero-offer')")
+    const selection = await evaluate(`Array.from(document.querySelectorAll('.download-badge:not([hidden])'),badge=>badge.closest('article').dataset.downloadCard)`)
+    assert.deepEqual(selection, expected ? [expected] : [])
+    assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth+1 && document.querySelector('.nav .button').checkVisibility()`), `Layout or download button at ${width}px`)
+    await call('Page.removeScriptToEvaluateOnNewDocument', { identifier })
+    report.cases.push({ width, platform, architecture, recommendedInstaller: expected })
   }
   assert.deepEqual(report.errors, [], 'JavaScript errors')
   assert.deepEqual(report.externalRequests, [], 'Unexpected external requests')

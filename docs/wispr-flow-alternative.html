@@ -76,32 +76,25 @@
         <small>macOS 11 or later · no account required to start</small>
       </div>
 
-      <h2>Side by side</h2>
-      <div class="table-wrap" role="region" tabindex="0" aria-label="Side by side">
+      <h2 id="comparison">What changes in everyday use?</h2>
+      <div class="table-wrap" role="region" tabindex="0" aria-labelledby="comparison">
         <table>
-          <thead><tr><th scope="col"><span class="visually-hidden">Feature</span></th><th scope="col">Aria</th><th scope="col">Wispr Flow</th></tr></thead>
+          <thead><tr><th scope="col">Task</th><th scope="col">Aria for Mac</th><th scope="col">Wispr Flow</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><strong>Free plan</strong></th><td>2,000 words / week</td><td>Check the current allowance on the official site</td></tr>
-            <tr><th scope="row"><strong>Paid plan</strong></th><td>Pro purchases closed during the beta</td><td>See official pricing</td></tr>
-            <tr><th scope="row"><strong>Before choosing</strong></th><td>Try the free allowance</td><td>Check the plan and billing terms</td></tr>
-            <tr><th scope="row"><strong>Local speech processing</strong></th><td class="yes">Yes, with a downloaded model; quota/licence checks may use the network</td><td class="no">Check the service’s network requirements</td></tr>
-            <tr><th scope="row"><strong>Where audio is processed</strong></th><td>On the Mac in Local mode; by Aria’s supplied service in Automatic mode</td><td>See the current privacy policy</td></tr>
-            <tr><th scope="row"><strong>Types into any app</strong></th><td class="yes">Yes</td><td class="yes">Yes</td></tr>
-            <tr><th scope="row"><strong>Online option</strong></th><td class="yes">Automatic, supplied during the beta without a key, with limits</td><td class="no">Integrated service; see current offers</td></tr>
-            <tr><th scope="row"><strong>Audio &amp; video file transcription</strong></th><td class="yes">Yes</td><td>Meeting notes, not arbitrary files</td></tr>
-            <tr><th scope="row"><strong>Speaker identification</strong></th><td class="yes">Yes, locally</td><td>In meeting notes</td></tr>
-            <tr><th scope="row"><strong>Personal dictionary</strong></th><td class="yes">Yes, learned from your corrections</td><td class="yes">Yes</td></tr>
-            <tr><th scope="row"><strong>Platforms</strong></th><td>macOS only</td><td>macOS, Windows, iOS, Android</td></tr>
-            <tr><th scope="row"><strong>Account required</strong></th><td>No account to install and dictate</td><td>Yes</td></tr>
-            <tr><th scope="row"><strong>Team &amp; compliance features</strong></th><td class="no">No</td><td class="yes">SSO, SOC 2, HIPAA</td></tr>
+            <tr><th scope="row">Where speech is processed</th><td>Download a model for on-device recognition. Automatic mode uses an online service.</td><td>Dictation audio is processed in the cloud. Data retention settings are separate.</td></tr>
+            <tr><th scope="row">Names and corrections</th><td>A personal dictionary for names and recurring corrections.</td><td>A personal dictionary that can learn from corrections and accept manual entries.</td></tr>
+            <tr><th scope="row">A phrase you use often</th><td>A spoken trigger inserts saved plain text, including line breaks.</td><td>Snippets can insert formatted text, lists and links into compatible apps.</td></tr>
+            <tr><th scope="row">Writing style</th><td>Faithful formatting, with optional transformations such as Email and Key points.</td><td>Styles for personal messages, work chat, email and other apps.</td></tr>
+            <tr><th scope="row">Recordings and meetings</th><td>Open a saved audio or video file, or start a meeting transcription on the Mac.</td><td>Notetaker records meetings and creates a transcript and summary, subject to account access.</td></tr>
+            <tr><th scope="row">Devices and sharing</th><td>Mac. Your personal shortcuts stay on the device.</td><td>Mac, Windows, iOS and Android. Shared snippets are available with eligible team plans.</td></tr>
+            <tr><th scope="row">Free use</th><td>2,000 words a week in the public beta. Pro purchases are currently closed.</td><td>Free weekly dictation allowance. Pro adds unlimited dictation.</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="font-size:14.5px;color:var(--ink-3)">Check current pricing and allowances on <a href="https://wisprflow.ai/pricing" rel="nofollow">wisprflow.ai/pricing</a> before deciding.</p>
+      <p><small>Checked on 8 December 2026 against Wispr’s documentation on <a href="https://docs.wisprflow.ai/articles/5784437944-create-and-use-snippets">snippets</a>, <a href="https://docs.wisprflow.ai/articles/2368263928-how-to-setup-flow-styles">styles</a>, <a href="https://docs.wisprflow.ai/articles/3467817258-security-and-compliance-faq">data processing</a>, <a href="https://docs.wisprflow.ai/articles/3665250541-Getting-started-with-Notetaker">Notetaker</a>, <a href="https://wisprflow.ai/pricing">plans</a>.</small></p>
 
-      <h2>Compare the offer you can actually use</h2>
-      <p>Compare the free allowance, paid-plan terms and the features you need. An old monthly price or a projected cost over several years cannot replace checking the current terms.</p>
-      <p>Aria’s free allowance lets you test dictation in your own apps. It is not unlimited: the limit is 2,000 words a week across dictation and transcription.</p>
+      <h2>Try the same phrase in both apps</h2>
+      <p>Save “my closing line” as a shortcut for “Thanks for your time. I’ll send the notes tomorrow.” Dictate the trigger in a draft email. In Aria, open Dictionary and choose Shortcuts. In Flow, open Snippets. Compare the inserted words, line breaks and punctuation in the app you actually use.</p>
 
       <h2>Choose where speech is processed</h2>
       <p>Processing location matters when you dictate confidential information. Check each service’s privacy policy and network requirements rather than inferring its behaviour from the product name.</p>
@@ -119,7 +112,6 @@
         <p>This page would be worthless if it pretended Aria wins everything. Pick Wispr Flow if:</p>
         <ul>
           <li><strong>You are not only on a Mac.</strong> Wispr Flow runs on Windows, iOS and Android. Aria is macOS only, and there is no phone app.</li>
-          <li><strong>You need compliance paperwork.</strong> SSO, SOC 2 Type II, HIPAA — Aria has none of that, and will not pretend otherwise.</li>
           <li><strong>You need a service for a team.</strong> Compare support and administration terms; Aria is an independent app in beta.</li>
           <li><strong>You want a fully notarised installer today.</strong> Aria is signed with a stable identity but not yet notarised by Apple, so the first launch needs one trip through System Settings → Privacy &amp; Security → Open Anyway.</li>
         </ul>

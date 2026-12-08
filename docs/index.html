@@ -108,7 +108,7 @@
       border-radius:11px; background:linear-gradient(150deg,#292a30,#08090b);
       box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 7px 17px rgba(0,0,0,.24);
     }
-    .mark i,.wave i { display:block; width:2px; border-radius:99px; background:#f7f7f8 }
+    .mark i { display:block; width:2px; border-radius:99px; background:#f7f7f8 }
     .mark i:nth-child(1),.mark i:nth-child(5){height:7px}
     .mark i:nth-child(2),.mark i:nth-child(4){height:15px}
     .mark i:nth-child(3){height:22px}
@@ -136,42 +136,6 @@
     h3 { font-size:24px; line-height:1.12; font-weight:660 }
     .lede { color:var(--ink-2); font-size:19px; line-height:1.58 }
 
-    .hero {
-      position:relative;
-      min-height:100vh;
-      padding:132px 0 70px;
-      display:flex;
-      align-items:center;
-      background:
-        linear-gradient(90deg,transparent 0 49.93%,var(--line) 50%,transparent 50.07%),
-        linear-gradient(var(--line) 1px,transparent 1px);
-      background-size:100% 100%,100% 120px;
-    }
-    .hero::before {
-      content:""; position:absolute; z-index:-1; width:1px; height:42%; right:6%; top:0;
-      background:linear-gradient(transparent,var(--line-strong),transparent);
-    }
-    .hero-layout { display:grid; grid-template-columns:.86fr 1.14fr; gap:64px; align-items:center }
-    .hero-copy { padding-bottom:12px }
-    .hero-kicker { display:flex; align-items:center; gap:9px; color:var(--ink-2); font-size:13px; font-weight:590 }
-    .hero-kicker i { width:8px; height:8px; border-radius:50%; background:var(--green); box-shadow:0 0 0 5px color-mix(in srgb,var(--green) 12%,transparent) }
-    .hero h1 { margin-top:25px; max-width:650px }
-    .hero h1 .accent { color:var(--blue) }
-    .hero .lede { max-width:590px; margin-top:27px }
-    .hero-actions { display:flex; gap:11px; flex-wrap:wrap; margin-top:29px }
-    .hero-offer { margin-top:18px; max-width:590px; color:var(--ink-2); font-size:15px; line-height:1.55 }
-    .hero-offer strong { color:var(--ink); font-weight:650 }
-    .hero-help { display:inline-flex; align-items:center; min-height:44px; margin-top:5px; color:var(--blue); font-size:13px; text-decoration:underline; text-underline-offset:3px }
-    .hero-meta { display:flex; gap:18px; flex-wrap:wrap; margin-top:20px; color:var(--ink-3); font-size:12px }
-    .hero-meta span { display:flex; align-items:center; gap:7px }
-    .hero-meta i { width:4px; height:4px; border-radius:50%; background:currentColor }
-
-    .demo-wrap { position:relative; padding:36px 0 48px }
-    .demo-glow { position:absolute; inset:auto 10% 7% 10%; z-index:-1; height:28px; border-radius:50%; background:rgba(0,0,0,.18); filter:blur(24px); opacity:.55 }
-    .demo {
-      overflow:hidden; min-height:590px; border:1px solid var(--line-strong); border-radius:28px;
-      background:var(--surface); box-shadow:var(--shadow);
-    }
     .video-section { padding:76px 0 0 }
     .video-frame { margin:0; overflow:hidden; border:1px solid var(--line-strong); border-radius:28px; background:#0b0d12; box-shadow:var(--shadow) }
     .video-frame video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#0b0d12 }
@@ -181,60 +145,6 @@
     .real-app-shot { margin:0; overflow:hidden; border:1px solid var(--line-strong); border-radius:28px; background:#10141b; box-shadow:var(--shadow) }
     .real-app-shot img { display:block; width:100%; height:auto }
     .real-app-shot figcaption { padding:14px 18px; color:var(--ink-3); background:var(--surface); font-size:12px; text-align:center }
-    .demo-bar { display:flex; align-items:center; gap:8px; height:50px; padding:0 17px; border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--surface-2) 60%,var(--surface)) }
-    .dots { display:flex; gap:7px }
-    .dots i { width:11px; height:11px; border-radius:50% }
-    .dots i:nth-child(1){background:#ff5f57}.dots i:nth-child(2){background:#febc2e}.dots i:nth-child(3){background:#28c840}
-    .demo-apps { display:flex; gap:4px; margin-left:auto }
-    .demo-apps button { min-width:44px; height:44px; padding:0 10px; border:0; border-radius:9px; background:transparent; color:var(--ink-2); cursor:pointer; font-size:11px; font-weight:640 }
-    .demo-apps button.on { background:var(--surface); color:var(--ink); box-shadow:0 2px 8px rgba(0,0,0,.10) }
-    .compose { min-height:470px; padding:34px 38px 100px }
-    .compose-top { display:flex; align-items:center; justify-content:space-between; gap:16px; padding-bottom:25px; border-bottom:1px solid var(--line) }
-    .compose-person { display:flex; align-items:center; gap:12px }
-    .avatar { display:grid; place-items:center; width:40px; height:40px; border-radius:50%; background:var(--surface-2); color:var(--ink-2); font-size:12px; font-weight:720 }
-    .compose-person strong { display:block; font-size:13px }
-    .compose-person span { color:var(--ink-3); font-size:11px }
-    .compose-status { padding:5px 9px; border-radius:999px; background:color-mix(in srgb,var(--green) 8%,transparent); color:var(--green); font-size:11px; font-weight:740 }
-    .field-label { margin-top:28px; color:var(--ink-3); font-size:11px; font-weight:690; letter-spacing:.05em; text-transform:uppercase }
-    .subject { margin-top:8px; padding-bottom:20px; border-bottom:1px solid var(--line); font-size:17px; font-weight:640 }
-    .inserted { position:relative; min-height:150px; margin-top:29px; color:var(--ink); font-size:clamp(19px,2vw,26px); line-height:1.58; letter-spacing:-.018em }
-    .inserted.empty::before { content:"Le texte apparaît ici…"; color:var(--ink-3) }
-    .cursor { display:inline-block; width:2px; height:1.15em; margin-left:2px; vertical-align:-.14em; background:var(--blue); animation:blink .9s step-end infinite }
-    @keyframes blink { 50%{opacity:0} }
-    .demo-hint { position:absolute; right:20px; bottom:18px; color:var(--ink-3); font-size:11px }
-    .voice-pill {
-      position:absolute; z-index:4; left:50%; bottom:0; transform:translate(-50%,50%);
-      display:flex; align-items:center; gap:12px; width:min(390px,calc(100% - 34px)); height:62px;
-      padding:0 13px; border:1px solid rgba(255,255,255,.12); border-radius:19px;
-      background:rgba(13,14,17,.94); color:#fff; box-shadow:0 22px 48px rgba(0,0,0,.34);
-      backdrop-filter:blur(20px); -webkit-backdrop-filter:blur(20px);
-    }
-    .pill-state { display:flex; align-items:center; justify-content:center; width:40px; height:40px; border-radius:13px; background:rgba(255,255,255,.07) }
-    .wave { display:flex; align-items:center; gap:2px; height:19px }
-    .wave i { width:2px; animation:speak .8s ease-in-out infinite }
-    .wave i:nth-child(1),.wave i:nth-child(7){height:5px;animation-delay:-.4s}
-    .wave i:nth-child(2),.wave i:nth-child(6){height:10px;animation-delay:-.2s}
-    .wave i:nth-child(3),.wave i:nth-child(5){height:15px;animation-delay:-.6s}
-    .wave i:nth-child(4){height:19px}
-    @keyframes speak { 0%,100%{transform:scaleY(.45);opacity:.55}50%{transform:scaleY(1);opacity:1} }
-    .pill-copy { min-width:0; flex:1 }
-    .pill-copy b { display:block; font-size:13px; font-weight:650 }
-    .pill-copy span { display:block; overflow:hidden; color:rgba(255,255,255,.48); font-size:11px; text-overflow:ellipsis; white-space:nowrap }
-    .replay { width:44px; height:44px; border:0; border-radius:11px; background:rgba(255,255,255,.08); color:#fff; cursor:pointer; font-size:16px }
-    .replay:hover { background:rgba(255,255,255,.14) }
-
-    .proof { border-block:1px solid var(--line); background:var(--surface) }
-    .proof-in { display:grid; grid-template-columns:repeat(4,1fr) }
-    .proof-item { position:relative; padding:27px 24px 27px 58px; border-right:1px solid var(--line) }
-    .proof-item:last-child { border-right:0 }
-    .proof-item small { position:absolute; left:24px; top:28px; color:var(--blue); font-size:10px; font-weight:760; letter-spacing:.07em }
-    .proof-item b { display:block; font-size:14px }
-    .proof-item span { display:block; margin-top:4px; color:var(--ink-3); font-size:12px }
-    .trust-line { border-bottom:1px solid var(--line); background:color-mix(in srgb,var(--surface) 70%,var(--page)) }
-    .trust-in { min-height:74px; display:flex; align-items:center; justify-content:center; gap:34px; color:var(--ink-3); font-size:12px; font-weight:610; letter-spacing:.01em }
-    .trust-in span { display:flex; align-items:center; gap:9px; white-space:nowrap }
-    .trust-in i { width:5px; height:5px; border-radius:50%; background:var(--blue); box-shadow:0 0 0 5px color-mix(in srgb,var(--blue) 9%,transparent) }
-
     section { padding:126px 0 }
     .intro { display:grid; grid-template-columns:.78fr 1.22fr; gap:70px; align-items:start; margin-bottom:62px }
     .intro .lede { max-width:670px }
@@ -435,40 +345,20 @@
       .reveal { opacity:1; transform:none }
     }
     @media (max-width:1020px) {
-      .hero { min-height:auto }
-      .hero-layout { grid-template-columns:1fr; gap:30px }
-      .hero-copy { max-width:800px; text-align:center; margin-inline:auto }
-      .hero h1 { max-width:840px }
-      .hero .lede { margin-inline:auto }
-      .hero-actions,.hero-meta,.hero-kicker { justify-content:center }
-      .demo-wrap { width:min(100%,820px); margin-inline:auto }
       .intro,.models-layout,.device-layout,.quote-card,.contact-wrap { grid-template-columns:1fr; gap:42px }
       .models-copy { position:static }
       .route { grid-template-columns:1fr 60px 1fr 60px 1fr }
       .route-node { min-height:210px; padding:20px }
-      .proof-in { grid-template-columns:1fr 1fr }
-      .proof-item:nth-child(2) { border-right:0 }
-      .proof-item:nth-child(-n+2) { border-bottom:1px solid var(--line) }
     }
     @media (max-width:780px) {
       .shell { width:min(calc(100% - 28px),var(--max)) }
       .nav-in { height:62px; gap:12px }
       .nav-links>a:not(.button):not([hreflang]) { display:none }
       .nav-links { gap:8px }
-      .nav .button { display:none }
-      .hero { padding:116px 0 68px; background-size:100% 100%,100% 92px }
+      .nav .button { display:inline-flex }
       h1 { font-size:clamp(52px,15vw,78px) }
       h2 { font-size:clamp(40px,12vw,60px) }
       section { padding:90px 0 }
-      .demo { min-height:520px; border-radius:22px }
-      .demo-bar { height:auto; min-height:54px; padding:10px 13px; align-items:flex-start }
-      .dots { margin-top:10px }
-      .demo-apps { flex-wrap:wrap; justify-content:flex-end }
-      .demo-apps button { padding-inline:7px }
-      .compose { min-height:415px; padding:25px 22px 95px }
-      .compose-top { padding-bottom:18px }
-      .inserted { font-size:19px }
-      .voice-pill { height:58px }
       .intro { margin-bottom:38px }
       .story-row { grid-template-columns:1fr; min-height:0 }
       .story-row:nth-child(even) .story-copy,.story-row:nth-child(even) .story-visual { order:initial }
@@ -480,7 +370,6 @@
       .route-arrow span { left:16px; bottom:17px; transform:none }
       .privacy-row { grid-template-columns:56px 1fr }
       .privacy-row p { grid-column:2 }
-      .trust-in { flex-wrap:wrap; justify-content:center; gap:12px 22px; padding-block:20px }
       .quote-card { padding:38px 26px }
       .beta-card { padding:60px 22px }
       .download-grid { grid-template-columns:1fr }
@@ -491,11 +380,6 @@
     }
     @media (max-width:420px) {
       .brand { font-size:16px }
-      .hero-actions .button { width:100% }
-      .hero-meta { display:grid; gap:6px; justify-content:center }
-      .proof-in { grid-template-columns:1fr }
-      .proof-item { border-right:0; border-bottom:1px solid var(--line) }
-      .proof-item:last-child { border-bottom:0 }
       .model-detail { grid-template-columns:1fr }
       .model.active + .model-detail { max-height:180px }
       .learn-change { grid-template-columns:1fr 25px 1fr }
@@ -503,6 +387,8 @@
       .install-steps { grid-template-columns:1fr }
     }
   </style>
+  <link rel="stylesheet" href="home.css">
+  <noscript><style>.reveal { opacity:1; transform:none } .theme { display:none }</style></noscript>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"Aria — la dictée vocale pour Mac en 23 secondes","description":"Parlez, Aria écrit dans toutes vos apps : Mail, Slack, Notes, Word, Chrome, Notion. Dictée native macOS, locale ou en ligne.","thumbnailUrl":["https://hfioafio.github.io/Aria-Downloads/aria-video-fr.jpg"],"uploadDate":"2026-09-26","duration":"PT23S","contentUrl":"https://hfioafio.github.io/Aria-Downloads/aria-presentation-fr-16x9.mp4","inLanguage":"fr"}</script>
 </head>
 <body>
@@ -518,11 +404,6 @@
         <a href="#modeles">Modèles</a>
         <a href="#confidentialite">Confidentialité</a>
         <a href="en.html" lang="en" hreflang="en">EN</a>
-        <div class="theme" role="group" aria-label="Apparence du site">
-          <button type="button" data-theme-choice="auto" aria-label="Suivre l’apparence du Mac">Auto</button>
-          <button type="button" data-theme-choice="light" aria-label="Mode clair" title="Mode clair">☀︎</button>
-          <button type="button" data-theme-choice="dark" aria-label="Mode sombre" title="Mode sombre">☾</button>
-        </div>
         <a class="button button-primary" href="#telecharger">Télécharger</a>
       </div>
     </div>
@@ -533,71 +414,69 @@
     <header class="hero" id="top">
       <div class="shell hero-layout">
         <div class="hero-copy">
-          <div class="hero-kicker"><i></i> Dictée native pour macOS</div>
-          <h1>Parlez au Mac.<br>Aria écrit <span class="accent">partout.</span></h1>
-          <p class="lede">Dans Mail, Messages, Notes ou n’importe quel champ de texte. Un raccourci, votre voix, et la phrase apparaît là où se trouve le curseur.</p>
-          <p class="hero-offer"><strong>2 000 mots gratuits chaque semaine.</strong><br>Aucun compte à créer. Bêta pour macOS 11 et suivants.</p>
+          <p class="hero-kicker">Dictée vocale pour Mac</p>
+          <h1>Votre voix, <br><span>à l’écrit.</span></h1>
+          <p class="lede">Dictez un message, une note ou un e-mail. Aria insère vos mots au curseur, dans l’app où vous écrivez déjà.</p>
           <div class="hero-actions">
-            <a class="button button-primary" href="#telecharger">Télécharger gratuitement</a>
-            <a class="button button-quiet" href="#video" data-play-video>Voir Aria écrire</a>
+            <a class="button button-primary" href="#telecharger">Télécharger pour Mac</a>
+            <a class="hero-video" href="#video" data-play-video>Voir la vidéo · 23 s</a>
           </div>
-          <a class="hero-help" href="installer-aria-mac.html">Première installation ? Suivez le guide</a>
-          <div class="hero-meta">
-            <span><i></i> Mode local disponible</span>
-            <span><i></i> Garde votre langue</span>
-            <span><i></i> Apple Silicon + Intel</span>
-          </div>
+          <p class="hero-offer">2 000 mots gratuits par semaine. Sans compte.</p>
         </div>
-
-        <div class="demo-wrap" id="demo">
-          <div class="demo-glow" aria-hidden="true"></div>
-          <div class="demo" role="group" aria-label="Démonstration simulée de l’insertion Aria">
-            <div class="demo-bar">
-              <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <div class="demo-apps" role="group" aria-label="Application de démonstration">
-                <button class="on" type="button" aria-pressed="true" data-demo="mail">Mail</button>
-                <button type="button" aria-pressed="false" data-demo="messages">Messages</button>
-                <button type="button" aria-pressed="false" data-demo="notes">Notes</button>
+        <div class="demo-studio" id="demo">
+          <div class="studio-heading"><strong>La dictée en pratique</strong><span>Exemples sans micro</span></div>
+          <fieldset class="studio-examples">
+            <legend>Choisir un exemple de dictée</legend>
+              <input id="case-message" name="example" type="radio" aria-controls="sample-message" checked>
+              <label for="case-message">Message</label>
+              <input id="case-note" name="example" type="radio" aria-controls="sample-note">
+              <label for="case-note">Note</label>
+              <input id="case-shortcut" name="example" type="radio" aria-controls="sample-shortcut">
+              <label for="case-shortcut">Raccourci</label>
+              <div id="sample-message" class="sample sample-message">
+                <div class="sample-voice">
+                  <div class="sample-label"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Vous dites</div>
+                  <p>« On se retrouve à la gare tu prends les billets »</p>
+                </div>
+                <div class="sample-result">
+                  <div class="sample-label">Dans Messages</div>
+                  <p>On se retrouve à la gare. Tu prends les billets ?</p>
+                </div>
               </div>
-            </div>
-            <div class="compose">
-              <div class="compose-top">
-                <div class="compose-person"><span class="avatar" id="demo-avatar">JM</span><span><strong id="demo-person">Jean Martin</strong><span id="demo-context">Nouveau message</span></span></div>
-                <span class="compose-status">Aria active</span>
+              <div id="sample-note" class="sample sample-note">
+                <div class="sample-voice">
+                  <div class="sample-label"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Vous dites</div>
+                  <p>« Courses pour demain. Nouvelle ligne. Café et citrons. »</p>
+                </div>
+                <div class="sample-result">
+                  <div class="sample-label">Dans Notes · commandes de mise en forme activées</div>
+                  <p>Courses pour demain.
+Café et citrons.</p>
+                </div>
               </div>
-              <div class="field-label" id="demo-label">Objet</div>
-              <div class="subject" id="demo-subject" lang="en">Revised proposal</div>
-              <p class="inserted empty" id="demo-text" lang="en"><span class="cursor" aria-hidden="true"></span></p>
-              <span class="demo-hint">Démonstration simulée — aucun micro utilisé</span>
-            </div>
-          </div>
-          <div class="voice-pill">
-            <span class="pill-state"><span class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
-            <span class="pill-copy"><b id="pill-title">Aria écoute</b><span id="pill-detail">Groq Précision · anglais conservé</span></span>
-            <button class="replay" id="replay" type="button" aria-label="Rejouer la démonstration" title="Rejouer">↻</button>
-          </div>
+              <div id="sample-shortcut" class="sample sample-shortcut">
+                <div class="sample-voice">
+                  <div class="sample-label"><span class="voice-mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Vous dites</div>
+                  <p>« Ma formule de fin »</p>
+                </div>
+                <div class="sample-result">
+                  <div class="sample-label">Dans Mail · raccourci personnel enregistré</div>
+                  <p>Merci pour votre retour.
+À bientôt,</p>
+                </div>
+              </div>
+          </fieldset>
         </div>
       </div>
     </header>
 
-    <div class="proof">
-      <div class="shell proof-in">
-        <div class="proof-item"><small>01</small><b>Tapez deux fois</b><span>⌘ droit, par défaut</span></div>
-        <div class="proof-item"><small>02</small><b>Parlez</b><span>Aria écoute immédiatement</span></div>
-        <div class="proof-item"><small>03</small><b>Tapez deux fois</b><span>La dictée s’arrête</span></div>
-        <div class="proof-item"><small>04</small><b>Continuez</b><span>Texte au curseur · maintien disponible</span></div>
-      </div>
+    <div class="shortcut-guide">
+      <span>Deux pressions sur <kbd>⌘ droite</kbd> pour dicter.</span>
+      <span>Deux autres pour insérer le texte.</span>
     </div>
 
-    <div class="trust-line">
-      <div class="shell trust-in" role="group" aria-label="Compatibilité et confidentialité">
-        <span><i></i>Apple Silicon natif</span><span><i></i>Intel compatible</span>
-        <span><i></i>Traitement audio local</span><span><i></i>Clés dans le Trousseau macOS</span>
-      </div>
-    </div>
-
-    <section class="video-section" id="video" aria-label="Vidéo de présentation d’Aria">
-      <div class="shell">
+    <div class="shell product-media">
+      <section class="video-section" id="video" aria-label="Vidéo de présentation d’Aria">
         <figure class="video-frame">
           <video controls playsinline preload="none" width="1920" height="1080" aria-label="Voir Aria en 23 secondes">
             <source src="aria-presentation-fr-16x9.mp4" type="video/mp4">
@@ -615,22 +494,20 @@
               video.load()
             })()
           </script>
-           <figcaption>23 secondes · Présentation animée des usages d’Aria · <a href="https://www.youtube.com/watch?v=AKOJy_SG0Sk" target="_blank" rel="noopener noreferrer">Voir le tutoriel en français sur YouTube</a></figcaption>
+          <figcaption>23 secondes · Présentation animée des usages d’Aria · <a href="https://www.youtube.com/watch?v=AKOJy_SG0Sk" target="_blank" rel="noopener noreferrer">Voir le tutoriel en français sur YouTube</a></figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
 
-    <section class="real-app-section" aria-label="Capture réelle d’Aria">
-      <div class="shell">
+      <section class="real-app-section" aria-label="Capture réelle d’Aria">
         <figure class="real-app-shot reveal">
           <picture>
-            <source type="image/webp" srcset="aria-setup-preview-1200.webp 1200w, aria-setup-preview.webp 2160w" sizes="(max-width: 780px) calc(100vw - 28px), (max-width: 1284px) calc(100vw - 44px), 1240px">
+            <source type="image/webp" srcset="aria-setup-preview-1200.webp 1200w, aria-setup-preview.webp 2160w" sizes="(max-width: 650px) min(100vw - 28px, 430px), (max-width: 1284px) 44vw, 560px">
             <img src="aria-setup-preview.jpg" width="1440" height="960" loading="lazy" decoding="async" alt="Écran réel d’Aria proposant le mode local privé et le mode Groq en ligne">
           </picture>
           <figcaption>Capture réelle d’Aria — l’interface suit la langue du Mac.</figcaption>
         </figure>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <section id="experience">
       <div class="shell">
@@ -802,25 +679,27 @@
       <div class="shell">
         <div class="beta-card reveal">
           <p class="eyebrow">Version 2.62.2</p>
-          <h2>Installez. Parlez.<br>Aria écrit.</h2>
-          <p class="lede">Commencez avec 2 000 mots gratuits par semaine. Choisissez le fichier adapté à la puce de votre Mac, puis glissez Aria dans Applications.</p>
-          <div class="download-grid" role="group" aria-label="Téléchargements Aria pour macOS">
-            <article class="download-card recommended" data-download-card="arm64">
-              <div class="download-top"><div><small>Mac avec puce Apple</small><h3>Apple Silicon</h3></div><span class="download-badge">Recommandé</span></div>
-              <p>Pour les Mac équipés d’une puce Apple M1, M2, M3, M4 ou d’une génération suivante.</p>
-              <a class="button" href="https://github.com/hfioafio/Aria-Downloads/releases/download/v2.62.2/Aria-Installer-2.62.2-Apple-Silicon.dmg" data-download="arm64">Télécharger le DMG</a>
-            </article>
-            <article class="download-card" data-download-card="x64">
-              <div class="download-top"><div><small>Mac Intel</small><h3>Intel</h3></div><span class="download-badge" hidden>Votre Mac</span></div>
-              <p>Pour les Mac dont la rubrique « À propos de ce Mac » indique un processeur Intel.</p>
-              <a class="button" href="https://github.com/hfioafio/Aria-Downloads/releases/download/v2.62.2/Aria-Installer-2.62.2-Intel.dmg" data-download="x64">Télécharger le DMG</a>
-            </article>
-          </div>
+          <h2>Télécharger Aria pour Mac</h2>
+          <p class="lede">Compatible avec macOS 11 et les versions suivantes. Choisissez la puce de votre Mac.</p>
           <details class="download-help">
             <summary>Apple Silicon ou Intel : quel fichier choisir ?</summary>
             <p>Sur votre Mac, ouvrez le menu Apple → <strong>À propos de ce Mac</strong>. Si la ligne <strong>Puce</strong> indique Apple, choisissez <strong>Apple Silicon</strong>. Si la ligne <strong>Processeur</strong> indique Intel, choisissez <strong>Intel</strong>.</p>
             <a href="https://support.apple.com/fr-fr/116943" target="_blank" rel="noopener noreferrer">Voir le guide Apple</a>
           </details>
+          <div class="download-grid" role="group" aria-label="Téléchargements Aria pour macOS">
+            <article class="download-card" data-download-card="arm64">
+              <div class="download-top"><div><h3>Apple Silicon</h3></div><span class="download-badge" hidden>Votre Mac</span></div>
+              <p>Puce Apple de la série M (M1 ou suivante).</p>
+              <a class="button" href="https://github.com/hfioafio/Aria-Downloads/releases/download/v2.62.2/Aria-Installer-2.62.2-Apple-Silicon.dmg" data-download="arm64">Télécharger pour Apple Silicon</a>
+            </article>
+            <article class="download-card" data-download-card="x64">
+              <div class="download-top"><div><h3>Intel</h3></div><span class="download-badge" hidden>Votre Mac</span></div>
+              <p>Processeur Intel Core ou Intel Xeon.</p>
+              <a class="button" href="https://github.com/hfioafio/Aria-Downloads/releases/download/v2.62.2/Aria-Installer-2.62.2-Intel.dmg" data-download="x64">Télécharger pour Intel</a>
+            </article>
+          </div>
+
+          <a class="install-guide-link" href="installer-aria-mac.html">Première installation ? Voir le guide</a>
           <p class="beta-meta">Avec Homebrew : <code>brew install --cask hfioafio/aria/aria</code></p>
           <div class="install-guide">
             <h3>Première ouverture sur macOS</h3>
@@ -898,6 +777,11 @@
     <div class="shell footer-in">
       <a class="brand" href="#top"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Aria</a>
       <span>Dictée et transcription pour macOS.</span>
+      <div class="theme" role="group" aria-label="Apparence du site">
+          <button type="button" data-theme-choice="auto" aria-label="Suivre l’apparence du Mac">Auto</button>
+          <button type="button" data-theme-choice="light" aria-label="Mode clair" title="Mode clair">☀︎</button>
+          <button type="button" data-theme-choice="dark" aria-label="Mode sombre" title="Mode sombre">☾</button>
+        </div>
       <div class="footer-links"><a href="#confidentialite">Confidentialité</a><a href="#pro">Aria Pro</a><a href="#contact">Nous contacter</a><a href="en.html" lang="en" hreflang="en">English</a><a href="#telecharger">Télécharger</a></div>
     </div>
   </footer>
@@ -934,79 +818,6 @@
       window.addEventListener('scroll',updateNav,{ passive:true });
       updateNav();
 
-      var examples = {
-        mail:{
-          avatar:'JM',person:'Jean Martin',context:'Nouveau message',label:'Objet',subject:'Revised proposal',
-          text:'Send the revised proposal before Friday, and keep the tone concise.',
-          detail:'Groq Précision · anglais conservé', lang:'en'
-        },
-        messages:{
-          avatar:'L',person:'Léa',context:'Conversation',label:'Message',subject:'Projet de vendredi',
-          text:'Je t’envoie la nouvelle version ce soir. Dis-moi si tu veux qu’on la relise ensemble demain matin.',
-          detail:'Groq Précision · français'
-        },
-        notes:{
-          avatar:'N',person:'Notes',context:'Note personnelle',label:'Titre',subject:'Idées pour demain',
-          text:'Appeler Léa, finaliser la présentation et réserver le train pour le rendez-vous de dix heures.',
-          detail:'Parakeet · 100 % local'
-        }
-      };
-      var demoButtons = Array.prototype.slice.call(document.querySelectorAll('[data-demo]'));
-      var demoText = document.getElementById('demo-text');
-      var pillTitle = document.getElementById('pill-title');
-      var timer = null;
-      var startTimer = null;
-      var current = 'mail';
-      var reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
-      function fillExample(name, animate) {
-        current = name;
-        var example = examples[name];
-        clearTimeout(startTimer);
-        clearInterval(timer);
-        document.getElementById('demo-avatar').textContent = example.avatar;
-        document.getElementById('demo-person').textContent = example.person;
-        document.getElementById('demo-context').textContent = example.context;
-        document.getElementById('demo-label').textContent = example.label;
-        document.getElementById('demo-subject').textContent = example.subject;
-        // Langue du passage (WCAG 3.1.2) : l'exemple Mail de la page française est en anglais.
-        var exampleLang = example.lang || document.documentElement.lang;
-        document.getElementById('demo-subject').lang = exampleLang;
-        demoText.lang = exampleLang;
-        document.getElementById('pill-detail').textContent = example.detail;
-        pillTitle.textContent = 'Aria écoute';
-        demoButtons.forEach(function (button) {
-          var active = button.dataset.demo === name;
-          button.classList.toggle('on',active);
-          button.setAttribute('aria-pressed',String(active));
-        });
-        if (!animate || reduced) {
-          demoText.classList.remove('empty');
-          demoText.innerHTML = example.text + '<span class="cursor" aria-hidden="true"></span>';
-          pillTitle.textContent = 'Texte inséré';
-          return;
-        }
-        var index = 0;
-        demoText.classList.add('empty');
-        demoText.innerHTML = '<span class="cursor" aria-hidden="true"></span>';
-        startTimer = setTimeout(function () {
-          startTimer = null;
-          demoText.classList.remove('empty');
-          timer = setInterval(function () {
-            index += 1;
-            demoText.innerHTML = example.text.slice(0,index) + '<span class="cursor" aria-hidden="true"></span>';
-            if (index >= example.text.length) {
-              clearInterval(timer);
-              pillTitle.textContent = 'Texte inséré';
-            }
-          },18);
-        },420);
-      }
-      demoButtons.forEach(function (button) {
-        button.addEventListener('click',function () { fillExample(button.dataset.demo,true); });
-      });
-      document.getElementById('replay').addEventListener('click',function () { fillExample(current,true); });
-      fillExample('mail',true);
-
       var models = Array.prototype.slice.call(document.querySelectorAll('.model'));
       function selectModel(model, focus) {
         models.forEach(function (item) {
@@ -1037,7 +848,7 @@
       });
 
       var reveal = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && !reduced) {
+      if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         var observer = new IntersectionObserver(function (entries) {
           entries.forEach(function (entry) {
             if (entry.isIntersecting) { entry.target.classList.add('seen'); observer.unobserve(entry.target); }
@@ -1046,18 +857,15 @@
         reveal.forEach(function (item) { observer.observe(item); });
       } else reveal.forEach(function (item) { item.classList.add('seen'); });
 
-      // Chromium peut révéler l'architecture ; Safari ne le fait pas. Dans le doute, Apple
-      // Silicon reste recommandé et le choix Intel demeure clairement visible.
+      // Only label an installer when the browser identifies a known Mac architecture.
       if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
-        navigator.userAgentData.getHighEntropyValues(['architecture','platform']).then(function (info) {
-          var intel = info.platform === 'macOS' && String(info.architecture || '').toLowerCase().indexOf('x86') >= 0;
-          if (!intel) return;
-          var arm = document.querySelector('[data-download-card="arm64"]');
-          var x64 = document.querySelector('[data-download-card="x64"]');
-          arm.classList.remove('recommended');
-          arm.querySelector('.download-badge').hidden = true;
-          x64.classList.add('recommended');
-          x64.querySelector('.download-badge').hidden = false;
+        navigator.userAgentData.getHighEntropyValues(['architecture', 'platform']).then(function (info) {
+          if (info.platform !== 'macOS') return;
+          var arch = { arm: 'arm64', arm64: 'arm64', x86: 'x64', x86_64: 'x64' }[String(info.architecture).toLowerCase()];
+          if (!arch) return;
+          var card = document.querySelector('[data-download-card="' + arch + '"]');
+          card.classList.add('recommended');
+          card.querySelector('.download-badge').hidden = false;
         }).catch(function () {});
       }
     })();
