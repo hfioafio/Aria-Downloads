@@ -1228,6 +1228,42 @@
     "update": 8,
     "mixed": 0
    }
+  },
+  {
+   "at": "2026-12-12T03:19:23.160Z",
+   "day": "2026-12-12",
+   "downloads": {
+    "site": {
+     "arm": 6,
+     "intel": 5,
+     "total": 11
+    },
+    "update": {
+     "arm": 11,
+     "intel": 4,
+     "total": 15
+    },
+    "mixed": {
+     "arm": 101,
+     "intel": 65,
+     "total": 166
+    }
+   },
+   "stableInstaller": 11,
+   "adoption": {
+    "install": 1,
+    "update": 1,
+    "active": 1,
+    "active-day": 0,
+    "owner-update": 16,
+    "owner-download": 0
+   },
+   "latest": {
+    "tag": "v2.62.2",
+    "site": 8,
+    "update": 8,
+    "mixed": 0
+   }
   }
  ]
 }
