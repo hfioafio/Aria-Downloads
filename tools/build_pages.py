@@ -199,7 +199,41 @@ PAGES = [
          title="Dictée vocale Mac : quelle app choisir en 2026",
          description="Comparez les usages de dictée et transcription sur Mac. Guide de l'équipe Aria : traitement local, fichiers, limites et liens vers les offres des éditeurs.",
          crumb="Dictée vocale sur Mac", pair="best-dictation-apps-mac"),
+    dict(slug='voiceink-alternative', lang='en',
+         title='VoiceInk Alternative: Local Mac Dictation, Compared',
+         description="Aria or VoiceInk? Price, licence, local engine, files and macOS version compared honestly, with Aria's 2,000 free words a week.",
+         crumb='VoiceInk alternative', pair='alternative-voiceink',
+         related_slugs=(
+             'superwhisper-alternative', 'wispr-flow-alternative', 'macwhisper-alternative',
+             'mac-dictation-no-subscription', 'best-dictation-apps-mac',
+             'transcribe-audio-file-mac', 'offline-dictation-mac', 'install-aria-mac',
+         )),
+    dict(slug='alternative-voiceink', lang='fr',
+         title='Alternative à VoiceInk : dictée locale sur Mac',
+         description='Aria ou VoiceInk ? Prix, licence, moteur local, fichiers et version de macOS comparés honnêtement, avec 2 000 mots gratuits par semaine pour Aria.',
+         crumb='Alternative à VoiceInk', pair='voiceink-alternative',
+         related_slugs=(
+             'alternative-superwhisper', 'alternative-wispr-flow', 'alternative-macwhisper',
+             'dictee-vocale-mac-sans-abonnement', 'dictee-vocale-mac',
+             'transcrire-fichier-audio-mac', 'modele-parakeet-mac', 'installer-aria-mac',
+         )),
 ]
+
+VOICEINK_LINK_AFTER = {
+    'alternative-macwhisper': 'alternative-superwhisper',
+    'alternative-superwhisper': 'alternative-wispr-flow',
+    'alternative-wispr-flow': 'alternative-superwhisper',
+    'apple-dictation-alternative': 'superwhisper-alternative',
+    'best-dictation-apps-mac': 'superwhisper-alternative',
+    'dictee-apple-ne-fonctionne-pas': 'alternative-superwhisper',
+    'dictee-vocale-mac-sans-abonnement': 'alternative-superwhisper',
+    'dictee-vocale-mac': 'alternative-wispr-flow',
+    'mac-dictation-no-subscription': 'superwhisper-alternative',
+    'macwhisper-alternative': 'superwhisper-alternative',
+    'superwhisper-alternative': 'wispr-flow-alternative',
+    'wispr-flow-alternative': 'superwhisper-alternative',
+}
+VOICEINK_BY_LANGUAGE = {'fr': 'alternative-voiceink', 'en': 'voiceink-alternative'}
 
 NBSP = " "
 # Texte entre balises seulement : jamais dans un script, un style, du code ou un attribut.
@@ -284,6 +318,7 @@ def build():
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     os.chdir(root)
     written = []
+    pages_by_slug = {page["slug"]: page for page in PAGES}
     for p in PAGES:
         lang = p["lang"]; loc = L[lang]
         src = os.path.join("tools", "pages", p["slug"] + ".html")
@@ -320,13 +355,20 @@ def build():
                     "mainEntity": entities}
             jsonld += ('  <script type="application/ld+json">\n    '
                        + json.dumps(data, ensure_ascii=False) + "\n  </script>\n")
-        siblings = [q for q in PAGES if q["lang"] == lang and q["slug"] != p["slug"]]
+        if "related_slugs" in p:
+            siblings = [pages_by_slug[slug] for slug in p["related_slugs"]]
+        else:
+            siblings = [q for q in PAGES if q["lang"] == lang and q["slug"] != p["slug"]][:8]
+        after = VOICEINK_LINK_AFTER.get(p["slug"])
+        if after:
+            position = next((i + 1 for i, q in enumerate(siblings) if q["slug"] == after), len(siblings))
+            siblings.insert(position, pages_by_slug[VOICEINK_BY_LANGUAGE[lang]])
         related = ""
         if siblings:
             heading = "À lire aussi" if lang == "fr" else "Read next"
             items = "".join(
                 '          <a href="%s.html">%s</a>\n' % (q["slug"], q["crumb"])
-                for q in siblings[:8])
+                for q in siblings)
             related = ('      <section class="related" aria-label="%s">\n'
                        '        <h2>%s</h2>\n        <div class="related-links">\n%s'
                        '        </div>\n      </section>\n') % (heading, heading, items)

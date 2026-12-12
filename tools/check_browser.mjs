@@ -13,7 +13,8 @@ await mkdir(output, { recursive: true })
 const types = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.png': 'image/png', '.jpg': 'image/jpeg', '.mp4': 'video/mp4', '.mjs': 'text/javascript; charset=utf-8' }
 const server = createServer(async (request, response) => {
   try {
-    const path = resolve(root, '.' + decodeURIComponent(new URL(request.url, 'http://localhost').pathname))
+    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
+    const path = resolve(root, '.' + (pathname.endsWith('/') ? pathname + 'index.html' : pathname))
     if (!path.startsWith(root + sep)) throw Error('Invalid path')
     response.setHeader('Content-Type', types[extname(path)] || 'application/octet-stream')
     response.end(await readFile(path))
@@ -141,6 +142,35 @@ try {
     assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth+1 && document.querySelector('.nav .button').checkVisibility()`), `Layout or download button at ${width}px`)
     await call('Page.removeScriptToEvaluateOnNewDocument', { identifier })
     report.cases.push({ width, platform, architecture, recommendedInstaller: expected })
+  }
+  for (const [width, theme] of [[390, 'dark'], [1440, 'light']]) {
+    for (const [lang, referrer, article, otherArticle, downloadHash] of [
+      ['fr', 'alternative-macwhisper.html', 'alternative-voiceink.html', 'voiceink-alternative.html', '#telecharger'],
+      ['en', 'macwhisper-alternative.html', 'voiceink-alternative.html', 'alternative-voiceink.html', '#download'],
+    ]) {
+      const name = `${lang}-${width}-voiceink`
+      await call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
+      await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] })
+      await call('Page.navigate', { url: `${base}/docs/${referrer}` })
+      await wait(`document.readyState === 'complete' && !!document.querySelector('.related')`)
+      await evaluate("localStorage.removeItem('aria-site-theme')")
+      await click(`.related a[href="${article}"]`)
+      await wait(`document.readyState === 'complete' && location.pathname.endsWith('/${article}')`)
+      assert.equal(await evaluate('document.documentElement.lang'), lang)
+      assert.equal(await evaluate('document.documentElement.dataset.theme'), theme)
+      assert.match(await evaluate("document.querySelector('h1').innerText"), /VoiceInk/)
+      assert.ok(await evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), `${name}: horizontal overflow`)
+      await capture(name)
+      await click('details summary')
+      assert.ok(await evaluate("document.querySelector('details').open"), `${name}: FAQ opens`)
+      await click(`.nav a[href="${otherArticle}"]`)
+      await wait(`document.readyState === 'complete' && location.pathname.endsWith('/${otherArticle}')`)
+      await click(`.nav a[href="${article}"]`)
+      await wait(`document.readyState === 'complete' && location.pathname.endsWith('/${article}')`)
+      await click('.cta .button')
+      await wait(`document.readyState === 'complete' && location.hash === '${downloadHash}' && !!document.querySelector('${downloadHash}')`)
+      report.cases.push({ name, theme, overflow: false, faq: 'opened', navigation: 'comparison, language, download' })
+    }
   }
   assert.deepEqual(report.errors, [], 'JavaScript errors')
   assert.deepEqual(report.externalRequests, [], 'Unexpected external requests')
