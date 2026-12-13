@@ -874,7 +874,11 @@ Best wishes,</p>
   <dialog id="install-dialog" class="install-dialog" aria-labelledby="install-dialog-title">
     <button class="install-dialog-close" type="button" data-close aria-label="Close">×</button>
     <h2 id="install-dialog-title">Install Aria on your Mac</h2>
-    <p class="install-dialog-sub">After downloading, follow these three steps.</p>
+    <p class="install-dialog-sub">Selected chip: <strong data-installer-model></strong></p>
+    <div class="install-dialog-resources">
+      <a class="install-dialog-link" data-installer-checksum>SHA-256 checksum for this file</a>
+      <a class="install-dialog-link" href="install-aria-mac.html">Illustrated installation guide</a>
+    </div>
     <ol class="install-dialog-steps">
       <li><span>1</span><p><strong>Open the downloaded file</strong> and drag Aria onto the Applications folder.</p></li>
       <li><span>2</span><p><strong>Open Aria.</strong> If macOS says it could not verify Aria, click <strong>Done</strong>.</p></li>
@@ -893,6 +897,7 @@ Best wishes,</p>
     .install-dialog-steps span { display:grid; place-items:center; width:28px; height:28px; border-radius:50%; background:var(--accent); color:#fff; font-size:13px; font-weight:750 }
     .install-dialog-steps p { margin:3px 0 0; color:var(--ink-2); font-size:15px; line-height:1.5 }
     .install-dialog-steps strong { color:var(--ink); font-weight:650 }
+    .install-dialog-resources { display:flex; flex-wrap:wrap; column-gap:16px; margin-top:4px }
     .install-dialog-link { display:flex; width:fit-content; align-items:center; min-height:44px; margin-top:4px; color:var(--blue); font-weight:650 }
     .install-dialog-note { margin-top:16px; padding-top:14px; border-top:1px solid var(--line,rgba(0,0,0,.08)); color:var(--ink-3); font-size:13px; line-height:1.5 }
     .install-dialog-ok { width:100%; min-height:48px; margin-top:18px; justify-content:center }
@@ -904,8 +909,18 @@ Best wishes,</p>
       var dialog = document.getElementById('install-dialog');
       if (!dialog || typeof dialog.showModal !== 'function') return;
       // Le téléchargement part normalement ; la fenêtre explique la suite au moment où on en a besoin.
-      document.querySelectorAll('a[href$=".dmg"]').forEach(function (link) {
-        link.addEventListener('click', function () { setTimeout(function () { if (!dialog.open) dialog.showModal(); }, 150); });
+      var model = dialog.querySelector('[data-installer-model]');
+      var checksum = dialog.querySelector('[data-installer-checksum]');
+      document.querySelectorAll('a[data-download]').forEach(function (link) {
+        link.addEventListener('click', function (event) {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          setTimeout(function () {
+            if (dialog.open) return;
+            model.textContent = link.closest('[data-download-card]').querySelector('h3').textContent;
+            checksum.href = link.href + '.sha256';
+            dialog.showModal();
+          }, 150);
+        });
       });
       dialog.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { dialog.close(); }); });
       dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
