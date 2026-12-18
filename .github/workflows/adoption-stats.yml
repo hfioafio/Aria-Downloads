@@ -1,8 +1,6 @@
 name: Adoption stats
 
-# Relève chaque heure les compteurs publics (téléchargements des DMG et fichiers vides de la
-# version « adoption-counter ») et garde un historique daté sur la branche « stats-data ».
-# Le site public (docs/) n'est jamais modifié par ce workflow.
+# Historique horaire des seuls signaux d’usage extérieur compatibles.
 on:
   schedule:
     - cron: "17 * * * *"
@@ -29,16 +27,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-
-      - name: Ensure the daily counter file exists
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          if ! gh release view adoption-counter --repo "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qx 'active-day.txt'; then
-            printf '\n' > "$RUNNER_TEMP/active-day.txt"
-            gh release upload adoption-counter "$RUNNER_TEMP/active-day.txt" --repo "$GITHUB_REPOSITORY"
-            gh release edit adoption-counter --repo "$GITHUB_REPOSITORY" --notes "Fichiers vides téléchargés par Aria pour compter les Mac équipés : install.txt une fois par installation, update.txt à chaque nouvelle version, active.txt une fois par semaine d'utilisation, active-day.txt une fois par jour avec au moins une dictée, owner-update.txt pour les mises à jour du Mac du propriétaire (compté à part). Aucun identifiant ni contenu n'est transmis ; GitHub n'expose que le nombre total de téléchargements."
-          fi
 
       - name: Check out the history branch
         run: |

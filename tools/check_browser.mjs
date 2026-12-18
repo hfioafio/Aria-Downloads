@@ -204,13 +204,18 @@ try {
     asset('Aria-Installer-3.0.0-Apple-Silicon.dmg', 8), asset('Aria-Installer-3.0.0-Intel.dmg', 3),
     asset('Aria-3.0.0-Intel.dmg', 15), asset('Aria-3.0.0-Intel.dmg.sha256', 900)
   ] }
-  const signals = { tag_name: 'adoption-counter', assets: [asset('install.txt', 1), asset('owner-update.txt', 10)] }
+  const signals = { tag_name: 'adoption-counter', assets: [
+    asset('install.txt', 183), asset('owner-update.txt', 100), asset('owner-download.txt', 90),
+    asset('external-install.txt', 11), asset('first-use.txt', 7), asset('external-week.txt', 12),
+    asset('external-day.txt', 17), asset('active-5.txt', 3), asset('active-25.txt', 2)
+  ] }
   const preview = { tag_name: 'v2.9.9-beta', prerelease: true, assets: [asset('Aria-2.9.9-beta-Apple-Silicon.dmg', 7)] }
   const historical = { tag_name: 'v2.9.8', assets: [asset('Aria-2.9.8-Apple-Silicon.dmg', 2)] }
   const draft = { ...published, tag_name: 'v3.0.1', draft: true }
   const pageOne = [published, draft, ...Array.from({ length: 98 }, (_, i) => ({ tag_name: `notes-${i}`, assets: [] }))]
   const latest = summarize([published, signals, preview, historical], now)
-  const previous = { at: prior.toISOString(), day: parisDay(prior), stableInstaller: 9, adoption: { install: 0 } }
+  const previous = { ...latest, at: prior.toISOString(), day: parisDay(prior),
+    signals: { ...latest.signals, 'external-install': 9, 'external-day': 14, 'first-use': 6 } }
   await call('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
     const request = fetch;
     window.statsRequestCount = 0;
@@ -230,23 +235,25 @@ try {
     await call('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: false })
     await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] })
     await call('Page.navigate', { url: `${base}/docs/stats.html?check=${width}` })
-    await wait(`document.getElementById('installer')?.textContent === '11'`)
-    assert.deepEqual(await evaluate(`['updates','historical','preview','install','owner-update','active-day'].map(id=>document.getElementById(id).textContent)`), ['15', '2', '7', '1', '10', '—'])
+    await wait(`document.querySelector('.card strong')?.textContent === '7'`)
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll('.card strong')].map(e=>e.textContent)`), ['7','11','17','12'])
+    assert.deepEqual(await evaluate(`[...document.querySelectorAll('#levels strong')].map(e=>e.textContent)`), ['12','3','2'])
+    assert.equal(await evaluate(`document.querySelector('#owner-update,#owner-download,#updates,#historical') === null`), true)
     assert.equal(await evaluate('window.statsRequestCount'), 2)
     assert.equal(await evaluate(`document.querySelector('#daily tr td').textContent`), '2')
     assert.equal(await evaluate(`document.querySelector('#daily tr:nth-child(2) td').textContent`), '—')
     assert.equal(await evaluate(`document.querySelectorAll('#daily tr').length`), 7)
     assert.ok(await evaluate(`document.documentElement.scrollWidth <= innerWidth + 1`))
     await capture(`stats-${width}-${theme}`)
-    await click('.period label:last-child')
+    await click('.period button:last-child')
     await click('.daily-detail summary')
     assert.equal(await evaluate(`document.querySelectorAll('#daily tr').length`), 30)
     assert.ok(await evaluate(`document.querySelector('.daily-detail').open && document.documentElement.scrollWidth <= innerWidth + 1`))
     await evaluate('window.statsFail = true')
     await click('#refresh')
     await wait(`document.getElementById('status').textContent.includes('indisponible')`)
-    assert.equal(await evaluate(`document.getElementById('installer').textContent`), '11')
-    report.cases.push({ name: `stats-${width}-${theme}`, pagination: 2, installer: 11, owner: 10, daily: '7 and 30 days', fallback: 'last snapshot, visibly dated' })
+    assert.equal(await evaluate(`document.querySelector('.card strong').textContent`), '7')
+    report.cases.push({ name: `stats-${width}-${theme}`, pagination:2, firstUse:7, excludedInternal:true, daily:'7 and 30 days', fallback:'dated snapshot' })
   }
   assert.deepEqual(report.errors, [], 'JavaScript errors')
   assert.deepEqual(report.externalRequests, [], 'Unexpected external requests')

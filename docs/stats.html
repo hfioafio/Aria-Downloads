@@ -2,104 +2,74 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aria · Téléchargements et usage</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow,noarchive">
   <meta name="referrer" content="no-referrer">
   <meta name="color-scheme" content="light dark">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; connect-src https://api.github.com https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+  <title>Aria · Audience extérieure</title>
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="stats.css">
   <script type="module" src="stats.mjs"></script>
 </head>
-<body>
-  <header class="top">
-    <div class="shell top-inner">
-      <a class="brand" href="./"><img src="favicon.png" alt="" width="26" height="26">Aria</a>
-      <a class="quiet-link" href="https://github.com/hfioafio/Aria-Downloads/releases">Versions GitHub ↗</a>
+<body id="top">
+<header><div class="wrap bar">
+  <a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11"/><path d="M7 16v4m5.5-9v14M18 7v22m5.5-16v10M29 16v4"/></svg>Aria</a>
+  <nav><a href="#top">Vue d’ensemble</a><a href="#activity">Activité</a><a href="#feedback" hidden>Retours publics</a></nav>
+  <a class="site" href="https://hfioafio.github.io/Aria-Downloads/" rel="noreferrer">Site d’Aria ↗</a>
+  <button id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M3.3 9A9 9 0 0 1 21 11M20.7 15A9 9 0 0 1 3 13"/></svg>Actualiser</button>
+</div></header>
+<main class="wrap">
+  <div class="heading">
+    <div><p class="kicker"><i></i>Audience extérieure</p><h1 id="answer">Mesure de l’audience</h1>
+      <p class="intro" id="coverage">Lecture des signaux envoyés par les versions compatibles…</p>
     </div>
-  </header>
-  <main class="shell">
-    <div class="page-title">
-      <div>
-        <h1>Téléchargements et usage</h1>
-        <p id="status" role="status">Lecture des compteurs GitHub…</p>
+    <div class="sync"><strong id="asof"></strong><p id="status" role="status">Connexion à GitHub…</p></div>
+  </div>
+  <section class="cards" id="cards" aria-label="Signaux cumulés des profils extérieurs"></section>
+  <section id="activity" class="panels">
+    <article class="panel trend">
+      <div class="line"><h2>Activité quotidienne</h2>
+        <div class="period" aria-label="Période"><button data-days="7" aria-pressed="true">7 jours</button><button data-days="30" aria-pressed="false">30 jours</button></div>
       </div>
-      <button id="refresh" type="button">Actualiser</button>
-    </div>
-
-    <div class="overview">
-      <section class="feature" aria-labelledby="installer-label">
-        <h2 id="installer-label">DMG d’installation</h2>
-        <p id="installer" class="hero-number">—</p>
-        <p>Demandes GitHub pour les fichiers proposés sur le site. Les liens directs, essais et téléchargements répétés peuvent aussi y contribuer.</p>
-        <dl class="hardware">
-          <div><dt>Apple Silicon</dt><dd id="arm">—</dd></div>
-          <div><dt>Intel</dt><dd id="intel">—</dd></div>
-        </dl>
-      </section>
-      <section class="panel breakdown" aria-labelledby="other-label">
-        <h2 id="other-label">Autres fichiers publics</h2>
-        <dl class="metric-list">
-          <div><dt>DMG de mise à jour <small>Compteur brut, essais et mainteneur possibles</small></dt><dd id="updates">—</dd></div>
-          <div><dt>Anciens DMG stables <small>Installation et mise à jour sur le même fichier</small></dt><dd id="historical">—</dd></div>
-          <div><dt>Préversions <small>Téléchargements publics des versions d’essai</small></dt><dd id="preview">—</dd></div>
-        </dl>
-      </section>
-    </div>
-
-    <section class="panel activity" aria-labelledby="activity-label">
-      <div class="section-title">
-        <div><h2 id="activity-label">Évolution quotidienne</h2><p id="chart-caption">Écarts entre relevés consécutifs, heure de Paris.</p></div>
-        <fieldset class="period" aria-label="Période affichée">
-          <label><input type="radio" name="period" value="7" checked><span>7 jours</span></label>
-          <label><input type="radio" name="period" value="30"><span>30 jours</span></label>
-        </fieldset>
+      <div class="line selector">
+        <select id="measure" aria-label="Mesure affichée">
+          <option value="external-day">Profils actifs</option>
+          <option value="external-install">Nouvelles installations</option>
+          <option value="first-use">Premières dictées</option>
+        </select>
+        <small id="range"></small>
       </div>
-      <div class="chart" id="chart" aria-hidden="true"></div>
-      <details class="daily-detail">
-        <summary>Voir les relevés par jour</summary>
-        <div class="table-scroll" tabindex="0" role="region" aria-label="Relevés par jour">
-          <table><thead><tr><th scope="col">Date</th><th scope="col">DMG d’installation</th><th scope="col">Premières ouvertures</th><th scope="col">Jours avec dictée</th></tr></thead><tbody id="daily"></tbody></table>
-        </div>
-      </details>
-    </section>
-
-    <div class="overview lower">
-      <section class="panel breakdown" aria-labelledby="usage-label">
-        <h2 id="usage-label">Signaux d’usage d’Aria</h2>
-        <dl class="metric-list">
-          <div><dt>Premières ouvertures signalées</dt><dd id="install">—</dd></div>
-          <div><dt>Mises à jour ouvertes</dt><dd id="update">—</dd></div>
-          <div><dt>Jours avec une dictée réussie</dt><dd id="active-day">—</dd></div>
-        </dl>
-        <p>Les signaux reconnus du Mac du mainteneur sont comptés à part. La mesure dépend du réglage d’Aria et peut rejouer une demande réseau.</p>
-      </section>
-      <section class="panel breakdown" aria-labelledby="source-label">
-        <h2 id="source-label">Provenance et mainteneur</h2>
-        <p>GitHub fournit un total par fichier. Les pays, les liens d’origine (YouTube, TikTok, annuaires) et le nombre de personnes restent inconnus.</p>
-        <dl class="metric-list">
-          <div><dt>Mises à jour signalées par le Mac du mainteneur</dt><dd id="owner-update">—</dd></div>
-          <div><dt>Demandes de DMG signalées par le mainteneur</dt><dd id="owner-download">—</dd></div>
-        </dl>
-        <p>Les téléchargements manuels et les requêtes sans signal restent dans les totaux bruts. Aucun total net n’est établi.</p>
-      </section>
-    </div>
-
-    <details class="panel disclosure">
-      <summary>Compteurs par version</summary>
-      <div class="table-scroll" tabindex="0" role="region" aria-label="Compteurs par version">
-        <table><thead><tr><th scope="col">Version</th><th scope="col">Publiée</th><th scope="col">Installation</th><th scope="col">Mise à jour</th><th scope="col">Mixte</th></tr></thead><tbody id="releases"></tbody></table>
+      <div class="plot">
+        <div id="chart" aria-hidden="true"></div>
+        <div id="empty"><svg viewBox="0 0 64 40" aria-hidden="true"><path d="M2 19v3m8-9v15m9-19v23m9-28v32m9-23v14m9-16v19m9-14v9m7-7v4"/></svg><strong id="empty-label"></strong><small id="empty-note"></small></div>
       </div>
+      <div class="line bottom"><small id="chart-note"></small><button class="link" id="csv">Exporter CSV ↓</button></div>
+    </article>
+    <article class="panel frequency">
+      <div class="line"><h2>Fréquence de dictée</h2><span class="tag">Par semaine</span></div>
+      <p class="note">Nombre de semaines où un profil a atteint chaque seuil.</p>
+      <div id="levels"></div>
+      <p class="note footnote">Un même profil peut compter plusieurs semaines. Les seuils se recouvrent et ne s’additionnent pas.</p>
+    </article>
+  </section>
+  <details class="daily-detail">
+    <summary>Détail jour par jour</summary>
+    <div class="scroll"><table><thead><tr><th>Jour</th><th>Installations</th><th>Premières dictées</th><th>Profils actifs</th></tr></thead><tbody id="daily"></tbody></table></div>
+  </details>
+  <section id="feedback" hidden><div class="line"><h2>Retours publics</h2><small id="review-date"></small></div>
+    <div class="panel" id="response"></div>
+    <div class="panel"><h3>Annuaires</h3><div id="threads"></div></div>
+  </section>
+  <section class="policy"><div><h2>Et les téléchargements ?</h2>
+    <p>Un fichier peut être récupéré plusieurs fois, par un test ou par le développeur. GitHub ne permet pas de l’attribuer à un visiteur. Seules les premières ouvertures d’un profil neuf servent à mesurer les installations.</p></div>
+    <details><summary>Comment les chiffres sont calculés</summary>
+      <p>La mesure exclut les appareils du développeur reconnus par Aria, les versions privées et les essais automatisés. Les mises à jour sont exclues des installations. Les requêtes anonymes vers les fichiers d’installation et les anciens relevés ne sont jamais additionnés aux usages.</p>
+      <p>Les signaux facultatifs ne contiennent ni texte, ni audio, ni identifiant Aria. Un profil désactivé reste invisible. Une réinstallation avec effacement des données ou un nouvel envoi peut compter plusieurs fois. Ces chiffres ne permettent pas d’identifier des personnes uniques.</p>
+      <p>Les écarts sont calculés entre les derniers relevés disponibles de deux jours consécutifs, heure de Paris. Un tiret indique une donnée absente, une remise à zéro ou une période non couverte. Le jour en cours est incomplet. Les compteurs publics de requêtes ne sont pas une preuve d’identité.</p>
     </details>
-    <details class="panel disclosure">
-      <summary>Méthode de comptage</summary>
-      <ul>
-        <li>Les totaux additionnent les compteurs GitHub des DMG Aria encore publiés. Les brouillons privés, signatures et fichiers d’empreinte sont exclus.</li>
-        <li>Le tableau quotidien compare deux jours consécutifs renseignés. Une baisse de compteur ou un jour manquant apparaît comme une donnée indisponible. Le relevé du jour reste partiel.</li>
-        <li>Les signaux d’usage proviennent de fichiers vides demandés par l’application. Une première ouverture signalée peut suivre la création d’un nouveau profil. Le signal historique hebdomadaire a aussi compté des lancements sans dictée.</li>
-      </ul>
-    </details>
-  </main>
+  </section>
+  <footer class="line"><small>Aria · Données publiques agrégées</small><a href="https://github.com/hfioafio/Aria-Downloads/releases/tag/adoption-counter" rel="noreferrer">Source GitHub ↗</a></footer>
+</main>
 </body>
 </html>
