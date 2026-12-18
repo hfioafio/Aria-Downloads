@@ -1,4 +1,4 @@
-import { REPO, normalizeFrame, compatible, fetchPublicReleases, summarize, dailyChanges } from './stats-data.mjs'
+import { STATS_ARCHIVE_ROOT, normalizeDiscussionSnapshot, fetchDiscussionSnapshot, normalizeFrame, compatible, fetchPublicReleases, summarize, dailyChanges } from './stats-data.mjs'
 
 const seed = null
 const $ = id => document.getElementById(id)
@@ -10,8 +10,9 @@ const stamp = (date, time = false) => new Date(date).toLocaleString('fr-FR', {
 })
 const dayLabel = day => new Date(day + 'T12:00Z').toLocaleDateString('fr-FR', { timeZone:'Europe/Paris', day:'numeric', month:'short' })
 const cacheKey = 'aria-external-signals-v2'
-const historyRoot = 'https://raw.githubusercontent.com/' + REPO + '/stats-data/'
+const discussionCacheKey = 'aria-github-discussion-v1'
 let frame = normalizeFrame(seed?.frame)
+let discussion = normalizeDiscussionSnapshot(seed?.discussion)
 let historyRows = []
 let period = 7
 let entries = []
@@ -125,7 +126,7 @@ function draw() {
 }
 function reviews() {
   if (!seed) return
-  $('feedback').hidden = document.querySelector('a[href="#feedback"]').hidden = false
+  $('review-date').hidden = $('directory-feedback').hidden = false
   put('review-date','Relevé du ' + stamp(seed.reviewed))
   const v = seed.videos
   const channels = [
@@ -133,7 +134,7 @@ function reviews() {
     ['TikTok', v.ttURL, v.ttComments, 'Commentaires sur ' + number(v.ttChecked) + ' vidéos examinées'],
     ['Annuaires', '#threads', seed.threads.reduce((n,t) => n + t.others,0), 'Réponses extérieures aux propositions']
   ]
-  $('response').replaceChildren(...channels.map(([title,url,value,detail]) => {
+  $('response').append(...channels.map(([title,url,value,detail]) => {
     const node = el('div')
     const a = link(title,url)
     if (url === '#threads') a.href = url
@@ -145,6 +146,32 @@ function reviews() {
     row.append(link(t.name,t.url),el('span',t.status),el('small',number(t.others)+' réponse'+(t.others>1?'s':'')))
     return row
   }))
+}
+function mergeDiscussion(raw) {
+  const recent = normalizeDiscussionSnapshot(raw)
+  if (recent && (!discussion || discussion.at < recent.at)) discussion = recent
+}
+function showDiscussion(status) {
+  put('github-response-count', number(discussion?.count))
+  if (!discussion) {
+    put('github-response-date', status === 'error' ? 'Relevé indisponible' : 'Relevé en attente')
+    return
+  }
+  const stale = Date.now() - Date.parse(discussion.at) > 3 * 3600000
+  const label = status !== 'online' ? 'Copie du' : stale ? 'Dernier relevé disponible du' : 'Relevé du'
+  put('github-response-date', label + ' ' + stamp(discussion.at,true))
+}
+async function refreshDiscussion() {
+  try {
+    const snapshot = await fetchDiscussionSnapshot()
+    mergeDiscussion(snapshot)
+    if (discussion) {
+      try { localStorage.setItem(discussionCacheKey,JSON.stringify(discussion)) } catch {}
+    }
+    showDiscussion(snapshot ? 'online' : 'waiting')
+  } catch {
+    showDiscussion('error')
+  }
 }
 function merge(rows) {
   const latest = new Map()
@@ -158,7 +185,7 @@ function merge(rows) {
   frame = historyRows.at(-1) || frame
 }
 async function archive(file) {
-  const res = await fetch(historyRoot + file, {credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(9000)})
+  const res = await fetch(STATS_ARCHIVE_ROOT + file, {credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(9000)})
   if (!res.ok) throw Error()
   return res.json()
 }
@@ -166,6 +193,7 @@ async function refresh() {
   if (pending) return
   pending = $('refresh').disabled = true
   put('status','Actualisation…')
+  const feedback = refreshDiscussion()
   const past = archive('history.json').catch(() => null)
   let live = false
   try {
@@ -182,7 +210,10 @@ async function refresh() {
     try { localStorage.setItem(cacheKey,JSON.stringify(historyRows)) } catch {}
     overview()
     put('status',live ? 'Données GitHub actualisées' : frame ? 'Direct indisponible · relevé conservé' : 'GitHub indisponible')
-  } finally { pending = $('refresh').disabled = false }
+  } finally {
+    await feedback
+    pending = $('refresh').disabled = false
+  }
 }
 $('refresh').onclick = refresh
 $('measure').onchange = draw
@@ -205,8 +236,10 @@ try {
   const old = JSON.parse(localStorage.getItem(cacheKey))
   if (Array.isArray(old)) merge(old)
 } catch {}
+try { mergeDiscussion(JSON.parse(localStorage.getItem(discussionCacheKey))) } catch {}
 if (seed?.frame) merge([seed.frame])
 reviews()
+showDiscussion('waiting')
 overview()
 refresh()
 setInterval(() => { if (!document.hidden) refresh() },3600000)

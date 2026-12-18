@@ -1,6 +1,8 @@
 // Only clean, application-originated counters may enter an audience snapshot. Neither
 // file traffic, legacy openings nor any maintainer counter participates, even by subtraction.
 export const REPO = 'hfioafio/Aria-Downloads'
+export const DISCUSSION_URL = 'https://github.com/' + REPO + '/discussions/2'
+export const STATS_ARCHIVE_ROOT = 'https://raw.githubusercontent.com/' + REPO + '/stats-data/'
 export const EVENTS = ['external-install', 'first-use', 'external-day', 'external-week', 'active-5', 'active-25', 'external-update']
 const paris = new Intl.DateTimeFormat('fr-CA', { timeZone: 'Europe/Paris', year: 'numeric', month: '2-digit', day: '2-digit' })
 export function parisDay(date) {
@@ -19,6 +21,23 @@ export function normalizeFrame(raw) {
   if (Object.values(signals).every(n => n === null)) return null
   const version = /^v\d+\.\d+\.\d+$/.test(raw.version) ? raw.version : null
   return { schema: 2, at: at.toISOString(), day: parisDay(at), version, signals }
+}
+export function normalizeDiscussionSnapshot(raw) {
+  if (raw?.url !== DISCUSSION_URL || !Number.isSafeInteger(raw.count) || raw.count < 0 ||
+      typeof raw.at !== 'string') return null
+  const timestamp = Date.parse(raw.at)
+  if (!Number.isFinite(timestamp) || timestamp > Date.now() + 300000) return null
+  return { count: raw.count, at: new Date(timestamp).toISOString(), url: DISCUSSION_URL }
+}
+export async function fetchDiscussionSnapshot(request = fetch) {
+  const response = await request(STATS_ARCHIVE_ROOT + 'discussion.json', {
+    credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(9000)
+  })
+  if (response.status === 404) return null
+  if (!response.ok) throw Error('Relevé de la discussion indisponible')
+  const snapshot = normalizeDiscussionSnapshot(await response.json())
+  if (!snapshot) throw Error('Relevé de la discussion invalide')
+  return snapshot
 }
 export function summarize(releases, now = new Date()) {
   const source = releases.filter(r => !r.draft && r.tag_name === 'adoption-counter')

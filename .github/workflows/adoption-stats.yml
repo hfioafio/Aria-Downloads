@@ -1,6 +1,6 @@
 name: Adoption stats
 
-# Historique horaire des seuls signaux d’usage extérieur compatibles.
+# Relevé horaire des signaux d’usage extérieur et des réponses à la discussion publique.
 on:
   schedule:
     - cron: "17 * * * *"
@@ -10,10 +10,12 @@ on:
     paths:
       - .github/workflows/adoption-stats.yml
       - tools/adoption_stats.mjs
+      - tools/discussion_stats.mjs
       - docs/stats-data.mjs
 
 permissions:
   contents: write
+  discussions: read
 
 concurrency:
   group: adoption-stats
@@ -38,16 +40,36 @@ jobs:
             git worktree add --orphan -b stats-data data
           fi
 
-      - name: Record a snapshot
+      - name: Record public discussion responses
+        id: discussion
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node tools/discussion_stats.mjs data/discussion.json
+
+      - name: Record usage signals
+        if: ${{ !cancelled() && (steps.discussion.outcome == 'success' || steps.discussion.outcome == 'failure') }}
+        id: usage
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node tools/adoption_stats.mjs data/history.json data/latest.json
 
-      - name: Commit when the history changed
+      - name: Commit successful snapshots
+        if: ${{ !cancelled() && (steps.discussion.outcome == 'success' || steps.usage.outcome == 'success') }}
+        env:
+          USAGE_COLLECTED: ${{ steps.usage.outcome == 'success' }}
+          DISCUSSION_COLLECTED: ${{ steps.discussion.outcome == 'success' }}
         run: |
           cd data
-          git add history.json latest.json
-          if git diff --cached --quiet -- history.json; then
+          if [ "$USAGE_COLLECTED" = true ]; then
+            git add history.json
+            if ! git diff --cached --quiet -- history.json; then
+              git add latest.json
+            fi
+          fi
+          if [ "$DISCUSSION_COLLECTED" = true ] && [ -f discussion.json ]; then
+            git add discussion.json
+          fi
+          if git diff --cached --quiet; then
             echo "Aucun compteur n'a changé."
             exit 0
           fi

@@ -227,6 +227,9 @@ try {
         return Response.json(address.searchParams.get('page') === '1' ? ${JSON.stringify(pageOne)} : ${JSON.stringify([signals, preview, historical])});
       }
       if (address.pathname.endsWith('/history.json')) return Response.json({snapshots:[${JSON.stringify(previous)}]});
+      if (address.pathname.endsWith('/discussion.json')) {
+        return Response.json({count: 3, at: new Date().toISOString(), url: 'https://github.com/hfioafio/Aria-Downloads/discussions/2'});
+      }
       if (address.pathname.endsWith('/latest.json')) return Response.json(${JSON.stringify(latest)});
       return request(...args);
     };
@@ -236,6 +239,8 @@ try {
     await call('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }, { name: 'prefers-reduced-motion', value: 'reduce' }] })
     await call('Page.navigate', { url: `${base}/docs/stats.html?check=${width}` })
     await wait(`document.querySelector('.card strong')?.textContent === '7'`)
+    await wait(`document.querySelector('#github-response-count')?.textContent === '3'`)
+    assert.equal(await evaluate(`document.querySelector('#github-response a').href`), 'https://github.com/hfioafio/Aria-Downloads/discussions/2')
     assert.deepEqual(await evaluate(`[...document.querySelectorAll('.card strong')].map(e=>e.textContent)`), ['7','11','17','12'])
     assert.deepEqual(await evaluate(`[...document.querySelectorAll('#levels strong')].map(e=>e.textContent)`), ['12','3','2'])
     assert.equal(await evaluate(`document.querySelector('#owner-update,#owner-download,#updates,#historical') === null`), true)

@@ -15,7 +15,7 @@
 <body id="top">
 <header><div class="wrap bar">
   <a class="brand" href="#top"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11"/><path d="M7 16v4m5.5-9v14M18 7v22m5.5-16v10M29 16v4"/></svg>Aria</a>
-  <nav><a href="#top">Vue d’ensemble</a><a href="#activity">Activité</a><a href="#feedback" hidden>Retours publics</a></nav>
+  <nav><a href="#top">Vue d’ensemble</a><a href="#activity">Activité</a><a href="#feedback">Retours publics</a></nav>
   <a class="site" href="https://hfioafio.github.io/Aria-Downloads/" rel="noreferrer">Site d’Aria ↗</a>
   <button id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 5v6h-6M3 19v-6h6M3.3 9A9 9 0 0 1 21 11M20.7 15A9 9 0 0 1 3 13"/></svg>Actualiser</button>
 </div></header>
@@ -73,9 +73,17 @@
     <summary>Détail jour par jour</summary>
     <div class="scroll"><table><thead><tr><th>Jour</th><th>Installations</th><th>Premières dictées</th><th>Profils actifs</th></tr></thead><tbody id="daily"></tbody></table></div>
   </details>
-  <section id="feedback" hidden><div class="line"><h2>Retours publics</h2><small id="review-date"></small></div>
-    <div class="panel" id="response"></div>
-    <div class="panel"><h3>Annuaires</h3><div id="threads"></div></div>
+  <section id="feedback"><div class="line"><h2>Retours publics</h2><small id="review-date" hidden></small></div>
+    <div class="panel" id="response">
+      <div id="github-response">
+        <a href="https://github.com/hfioafio/Aria-Downloads/discussions/2" rel="noreferrer">Discussion GitHub ↗</a>
+        <strong id="github-response-count">—</strong>
+        <small>Réponses de comptes extérieurs</small>
+        <small id="github-response-date" role="status">Relevé en attente</small>
+      </div>
+    </div>
+    <div class="panel" id="directory-feedback" hidden><h3>Annuaires</h3><div id="threads"></div></div>
+    <p class="note">Les réponses incluent les commentaires et leurs réponses dans ce fil. Elles peuvent contenir des questions ou des suggestions et sont comptées séparément des avis indépendants.</p>
   </section>
   <section class="policy"><div><h2>Et les téléchargements ?</h2>
     <p>Un fichier peut être récupéré plusieurs fois, par un test ou par le développeur. GitHub ne permet pas de l’attribuer à un visiteur. Seules les premières ouvertures d’un profil neuf servent à mesurer les installations.</p></div>
