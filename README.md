@@ -76,10 +76,10 @@ model no audio is sent anywhere. With the bundled Groq mode, audio passes throug
 Aria relay to Groq and is dropped immediately; the relay stores neither audio nor text. Only
 pseudonymous, bounded counters protect the shared quota.
 
-Since 2.61.0, Aria downloads an empty file from this repository on install, on each new version
-and once per week of use, so that GitHub's public download total shows how many Macs run it. No
-identifier, text or setting is sent; the counter can be turned off in Settings → Data. Detailed
-usage statistics stay off unless you turn them on.
+Since 2.61.0, Aria requests empty files from this repository on first launch, on each new version
+and once per week of use. GitHub counts requests for each file. These totals cannot identify
+individual Macs or people. No identifier, text or setting is sent with these signals. You can
+turn them off in Settings → Data. Detailed usage statistics require your consent.
 
 This page and this repository carry no advertising and no third-party tracker.
 

@@ -32,7 +32,7 @@
   <link rel="icon" href="favicon.png" sizes="96x96">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Aria","alternateName":"Aria Dictation","applicationCategory":"ProductivityApplication","applicationSubCategory":"Speech recognition","operatingSystem":"macOS 11 or later","description":"Voice dictation in Mac apps and audio/video transcription. Free tier: 2,000 words per week. Local and online engines; Apple Silicon and Intel. Public beta.","url":"https://hfioafio.github.io/Aria-Downloads/en.html","downloadUrl":"https://github.com/hfioafio/Aria-Downloads/releases/download/v2.62.2/Aria-Installer-2.62.2-Apple-Silicon.dmg","softwareVersion":"2.62.2","featureList":["Hold-to-talk dictation into any macOS app","Local audio transcription with NVIDIA Parakeet TDT V3","Audio and video file transcription","Meeting mode with speaker identification","Personal dictionary for names and jargon","Local, searchable transcript history"],"offers":[{"@type":"Offer","price":"0","priceCurrency":"EUR","name":"Aria Free","description":"2,000 words per week; quota verification may require internet. Paid upgrade not open for purchase.","url":"https://hfioafio.github.io/Aria-Downloads/en.html#download"}],"image":"https://hfioafio.github.io/Aria-Downloads/aria-video-en.jpg","author":{"@type":"Organization","name":"Aria","url":"https://hfioafio.github.io/Aria-Downloads/"},"publisher":{"@type":"Organization","name":"Aria","url":"https://hfioafio.github.io/Aria-Downloads/"},"sameAs":["https://github.com/hfioafio/Aria-Downloads","https://www.youtube.com/@aria-dictee-mac","https://www.tiktok.com/@aria.dictee.mac"],"softwareHelp":"https://github.com/hfioafio/Aria-Downloads#readme"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Aria work offline?","acceptedAnswer":{"@type":"Answer","text":"With the local engine, once its model is downloaded, audio and transcription are processed on the Mac. Quota and licence checks may still require a brief connection. Automatic mode uses Aria’s online service with no key to enter during the beta: audio travels through a rate-limited relay to Groq, and the relay stores neither audio nor text."}},{"@type":"Question","name":"Does Aria translate my speech into English?","acceptedAnswer":{"@type":"Answer","text":"No. The transcript keeps the language you spoke. Transformations such as Email or Key points only apply when you choose them."}},{"@type":"Question","name":"Which Mac apps does it work in?","acceptedAnswer":{"@type":"Answer","text":"Aria types at the cursor, so it works in Mail, Messages, Notes, Slack, Teams, browsers, code editors and any standard macOS text field."}},{"@type":"Question","name":"How does the free limit work?","acceptedAnswer":{"@type":"Answer","text":"Aria Free includes 2,000 words per week and resets every Monday on server time. A brief connection is needed to check the counter; reinstalling the app or changing the Mac clock does not create a new quota."}},{"@type":"Question","name":"Is the €5 a subscription?","acceptedAnswer":{"@type":"Answer","text":"Pro purchases are not yet open. The planned offer is a €5 one-time purchase for three Macs, with unlimited words and future updates included. The beta lets you start for free with 2,000 words a week."}},{"@type":"Question","name":"What happens during a long dictation?","acceptedAnswer":{"@type":"Answer","text":"The cloud timeout grows with the recorded duration. Two minutes of speech gets a far longer allowance than a short sentence before the local fallback is even considered."}},{"@type":"Question","name":"Does Aria work with AirPods?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can explicitly select the headset microphone. In Automatic mode, Aria prefers an available built-in mic when the system input is Bluetooth, avoiding the headset’s phone-call mode."}},{"@type":"Question","name":"Why does macOS show a warning?","acceptedAnswer":{"@type":"Answer","text":"Aria is signed but not yet notarised by Apple. After a first open attempt, use System Settings → Privacy & Security → Open Anyway. The upcoming Developer ID build removes this step."}},{"@type":"Question","name":"How do updates work?","acceptedAnswer":{"@type":"Answer","text":"Aria checks the public manifest at launch and then every six hours. It resumes the download of the DMG matching your Mac when needed, checks its size, its SHA-256 and its Apple identity, then updates the app in place. If the new version fails to start, Aria restores the previous one automatically. A published minimum version makes an update mandatory, without ever blocking Aria offline."}},{"@type":"Question","name":"How do you know whether Aria is used?","acceptedAnswer":{"@type":"Answer","text":"Three numbers, kept apart. Downloads of the “Installer” file in this repository count downloads from the website; downloads of the identical file without “Installer” count automatic updates. To know how many Macs really run Aria, the app downloads an empty file from GitHub on first launch, on each new version and once per week of use: GitHub only publishes the total, with no identifier, text or setting. This counter can be turned off in Settings → Data. Detailed sharing of launches and dictations stays off unless you turn it on."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does Aria work offline?","acceptedAnswer":{"@type":"Answer","text":"With the local engine, once its model is downloaded, audio and transcription are processed on the Mac. Quota and licence checks may still require a brief connection. Automatic mode uses Aria’s online service with no key to enter during the beta: audio travels through a rate-limited relay to Groq, and the relay stores neither audio nor text."}},{"@type":"Question","name":"Does Aria translate my speech into English?","acceptedAnswer":{"@type":"Answer","text":"No. The transcript keeps the language you spoke. Transformations such as Email or Key points only apply when you choose them."}},{"@type":"Question","name":"Which Mac apps does it work in?","acceptedAnswer":{"@type":"Answer","text":"Aria types at the cursor, so it works in Mail, Messages, Notes, Slack, Teams, browsers, code editors and any standard macOS text field."}},{"@type":"Question","name":"How does the free limit work?","acceptedAnswer":{"@type":"Answer","text":"Aria Free includes 2,000 words per week and resets every Monday on server time. A brief connection is needed to check the counter; reinstalling the app or changing the Mac clock does not create a new quota."}},{"@type":"Question","name":"Can I buy Aria Pro?","acceptedAnswer":{"@type":"Answer","text":"Pro purchases are closed during the beta. The available plan includes 2,000 free words a week."}},{"@type":"Question","name":"Why does macOS show a warning?","acceptedAnswer":{"@type":"Answer","text":"Aria is signed but not yet notarised by Apple. After the first attempt to open it, follow the installation guide to verify the file and allow it to open."}},{"@type":"Question","name":"How do updates work?","acceptedAnswer":{"@type":"Answer","text":"Aria checks the public manifest at launch and then every six hours. It resumes the download of the DMG matching your Mac when needed, checks its size, its SHA-256 and its Apple identity, then updates the app in place. If the new version fails to start, Aria restores the previous one automatically. A published minimum version makes an update mandatory, without ever blocking Aria offline."}},{"@type":"Question","name":"What do the GitHub counters measure?","acceptedAnswer":{"@type":"Answer","text":"GitHub counts downloads by file, including direct links, tests and repeated requests. These counters do not identify traffic sources or provide a count of Macs or people. Aria also sends separate usage signals by requesting small, empty files from GitHub. You can turn this counting off in Settings → Data."}}]}</script>
   <script>
     (function () {
       var choice = 'auto';
@@ -184,73 +184,6 @@
     .learn-saved { display:flex; align-items:center; gap:9px; margin-top:18px; padding:13px 14px; border-radius:13px; background:color-mix(in srgb,var(--green) 6%,var(--surface)); color:var(--green); font-size:12px; font-weight:660 }
     .learn-saved i { width:7px; height:7px; border-radius:50%; background:var(--green) }
 
-    .switch-section { overflow:hidden; background:var(--dark); color:var(--white) }
-    .switch-section .eyebrow { color:#62dcf2 }
-    .switch-section .lede { color:rgba(255,255,255,.68) }
-    .route { position:relative; display:grid; grid-template-columns:1fr 100px 1fr 100px 1fr; align-items:center; gap:12px; margin-top:64px }
-    .route-node { min-height:230px; display:flex; flex-direction:column; justify-content:space-between; padding:28px; border:1px solid rgba(255,255,255,.10); border-radius:24px; background:rgba(255,255,255,.055) }
-    .route-node.local { border-color:rgba(53,196,109,.30); background:rgba(53,196,109,.07) }
-    .route-node small { color:rgba(255,255,255,.64); font-size:10px; font-weight:720; letter-spacing:.07em; text-transform:uppercase }
-    .route-node h3 { margin-top:40px; font-size:27px }
-    .route-node p { margin-top:9px; color:rgba(255,255,255,.68); font-size:13px }
-    .route-state { display:flex; align-items:center; gap:7px; margin-top:26px; color:#77e4a1; font-size:11px; font-weight:670 }
-    .route-state i { width:7px; height:7px; border-radius:50%; background:#51d883; box-shadow:0 0 0 5px rgba(81,216,131,.10) }
-    .route-arrow { position:relative; height:1px; background:rgba(255,255,255,.20) }
-    .route-arrow::after { content:""; position:absolute; right:-1px; top:-4px; width:7px; height:7px; border-top:1px solid rgba(255,255,255,.45); border-right:1px solid rgba(255,255,255,.45); transform:rotate(45deg) }
-    .route-arrow span { position:absolute; left:50%; bottom:12px; transform:translateX(-50%); color:rgba(255,255,255,.64); font-size:11px; white-space:nowrap }
-    .adaptive { margin-top:24px; padding:20px 22px; border:1px solid rgba(255,255,255,.08); border-radius:17px; background:rgba(255,255,255,.035); color:rgba(255,255,255,.7); font-size:13px; text-align:center }
-    .adaptive strong { color:#fff }
-
-    .models-layout { display:grid; grid-template-columns:.8fr 1.2fr; gap:80px; align-items:start }
-    .models-copy { position:sticky; top:115px }
-    .models-copy h2 { margin-top:16px }
-    .models-copy .lede { margin-top:22px }
-    .model-list { border-top:1px solid var(--line) }
-    .model { width:100%; display:grid; grid-template-columns:28px 1fr auto; gap:15px; align-items:start; padding:26px 4px; border:0; border-bottom:1px solid var(--line); background:transparent; color:var(--ink); text-align:left; cursor:pointer }
-    .radio { width:19px; height:19px; margin-top:2px; border:1.5px solid var(--ink-3); border-radius:50% }
-    .model.active .radio { border:5px solid var(--blue) }
-    .model strong { font-size:17px; font-weight:660 }
-    .model-desc { display:block; margin-top:5px; color:var(--ink-2); font-size:13px; line-height:1.5 }
-    .model-meta { padding:5px 9px; border-radius:999px; background:var(--surface-2); color:var(--ink-2); font-size:10px; font-weight:740; letter-spacing:.05em; text-transform:uppercase }
-    .model.active .model-meta { background:color-mix(in srgb,var(--blue) 6%,transparent); color:var(--blue) }
-    .model-detail { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:0 0 18px 43px; max-height:0; overflow:hidden; opacity:0; transition:max-height .3s,opacity .25s,margin-top .3s }
-    .model.active + .model-detail { max-height:100px; opacity:1; margin-top:18px }
-    .metric { padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--surface) }
-    .metric span { display:block; color:var(--ink-3); font-size:10px }
-    .metric b { display:block; margin-top:5px; font-size:13px }
-
-    .devices { background:var(--surface) }
-    .device-layout { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center }
-    .device-copy h2 { margin-top:16px }
-    .device-copy .lede { margin-top:22px }
-    .device-copy ul { display:grid; gap:13px; margin-top:28px; list-style:none }
-    .device-copy li { display:flex; gap:11px; color:var(--ink-2); font-size:14px }
-    .device-copy li::before { content:""; width:7px; height:7px; margin-top:7px; border-radius:50%; background:var(--green); flex:none }
-    .device-panel { padding:24px; border:1px solid var(--line); border-radius:28px; background:var(--page); box-shadow:var(--shadow-soft) }
-    .device-title { padding:5px 4px 20px; color:var(--ink-3); font-size:11px; font-weight:710; letter-spacing:.06em; text-transform:uppercase }
-    .device-row { display:flex; align-items:center; gap:14px; padding:16px; border:1px solid transparent; border-radius:16px }
-    .device-row + .device-row { margin-top:6px }
-    .device-row.on { border-color:color-mix(in srgb,var(--blue) 32%,var(--line)); background:var(--surface) }
-    .device-dot { display:grid; place-items:center; width:39px; height:39px; border-radius:13px; background:var(--surface-2); color:var(--ink-2); font-size:13px; font-weight:720 }
-    .device-row.on .device-dot { background:color-mix(in srgb,var(--blue) 12%,transparent); color:var(--blue) }
-    .device-row b { display:block; font-size:14px }
-    .device-row span { color:var(--ink-3); font-size:11px }
-    .check { margin-left:auto; width:18px; height:18px; border-radius:50%; border:1px solid var(--line-strong) }
-    .device-row.on .check { border:5px solid var(--blue) }
-
-    .privacy { text-align:center }
-    .privacy h2 { max-width:900px; margin:16px auto 0 }
-    .privacy .lede { max-width:700px; margin:22px auto 0 }
-    .privacy-list { max-width:940px; margin:58px auto 0; border-top:1px solid var(--line); text-align:left }
-    .privacy-row { display:grid; grid-template-columns:90px 1fr 1.25fr; gap:22px; padding:25px 0; border-bottom:1px solid var(--line); align-items:start }
-    .privacy-row small { color:var(--blue); font-size:11px; font-weight:750; letter-spacing:.08em }
-    .privacy-row b { font-size:16px }
-    .privacy-row p { color:var(--ink-2); font-size:14px; line-height:1.55 }
-    .quote { padding:104px 0; border-bottom:1px solid var(--line); background:var(--surface) }
-    .quote-card { display:grid; grid-template-columns:.7fr 1.3fr; gap:70px; align-items:end; padding:64px; border:1px solid var(--line); border-radius:32px; background:linear-gradient(135deg,color-mix(in srgb,var(--blue) 7%,var(--surface)),var(--surface) 42%); box-shadow:var(--shadow-soft) }
-    .quote-card blockquote { max-width:850px; font-size:clamp(31px,4vw,55px); line-height:1.08; font-weight:640; letter-spacing:-.045em }
-    .quote-card p { color:var(--ink-2); font-size:14px; line-height:1.65 }
-
     .beta { padding-top:40px }
     .beta-card { position:relative; overflow:hidden; padding:80px 48px; border-radius:32px; background:var(--dark); color:#fff; text-align:center; box-shadow:var(--shadow) }
     .beta-card::before { content:""; position:absolute; width:128px; height:3px; left:50%; top:0; transform:translateX(-50%); background:linear-gradient(90deg,transparent,var(--blue),transparent) }
@@ -288,22 +221,6 @@
     .verify a { text-decoration:underline; text-underline-offset:3px }
     .beta-meta { margin-top:23px; color:rgba(255,255,255,.66); font-size:12px }
     .beta-meta code { color:#fff }
-
-    .pricing { padding-top:40px }
-    .pricing-head { max-width:760px; margin:0 auto 42px; text-align:center }
-    .pricing-head .lede { margin:20px auto 0 }
-    .plans { display:grid; grid-template-columns:1fr 1fr; gap:14px; max-width:900px; margin:0 auto }
-    .plan { display:flex; flex-direction:column; min-height:390px; padding:34px; border:1px solid var(--line); border-radius:28px; background:var(--surface); box-shadow:var(--shadow-soft) }
-    .plan.pro { border-color:color-mix(in srgb,var(--blue) 42%,var(--line)); background:linear-gradient(150deg,color-mix(in srgb,var(--blue) 8%,var(--surface)),var(--surface) 52%) }
-    .plan-badge { width:max-content; padding:6px 9px; border-radius:999px; background:color-mix(in srgb,var(--blue) 12%,transparent); color:var(--blue); font-size:10px; font-weight:760; letter-spacing:.06em; text-transform:uppercase }
-    .plan h3 { margin-top:20px; font-size:28px }
-    .price { margin-top:14px; font-size:46px; font-weight:720; letter-spacing:-.055em }
-    .price small { color:var(--ink-3); font-size:13px; font-weight:520; letter-spacing:0 }
-    .plan ul { display:grid; gap:12px; margin:26px 0 30px; list-style:none }
-    .plan li { display:flex; gap:10px; color:var(--ink-2); font-size:14px; line-height:1.45 }
-    .plan li::before { content:"✓"; color:var(--green); font-weight:760 }
-    .plan .button { width:100%; margin-top:auto }
-    .payment-note { min-height:22px; margin-top:12px; color:var(--ink-3); font-size:12px; text-align:center }
 
     .contact-wrap { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:start }
     .contact-wrap h2 { font-size:clamp(40px,4.6vw,64px) }
@@ -345,10 +262,7 @@
       .reveal { opacity:1; transform:none }
     }
     @media (max-width:1020px) {
-      .intro,.models-layout,.device-layout,.quote-card,.contact-wrap { grid-template-columns:1fr; gap:42px }
-      .models-copy { position:static }
-      .route { grid-template-columns:1fr 60px 1fr 60px 1fr }
-      .route-node { min-height:210px; padding:20px }
+      .intro,.contact-wrap { grid-template-columns:1fr; gap:42px }
     }
     @media (max-width:780px) {
       .shell { width:min(calc(100% - 28px),var(--max)) }
@@ -364,24 +278,14 @@
       .story-row:nth-child(even) .story-copy,.story-row:nth-child(even) .story-visual { order:initial }
       .story-copy { padding:38px 26px }
       .story-visual { min-height:340px; padding:26px }
-      .route { grid-template-columns:1fr; gap:13px }
-      .route-arrow { width:1px; height:48px; margin-inline:auto; background:rgba(255,255,255,.20) }
-      .route-arrow::after { right:-3px; top:auto; bottom:0; transform:rotate(135deg) }
-      .route-arrow span { left:16px; bottom:17px; transform:none }
-      .privacy-row { grid-template-columns:56px 1fr }
-      .privacy-row p { grid-column:2 }
-      .quote-card { padding:38px 26px }
       .beta-card { padding:60px 22px }
       .download-grid { grid-template-columns:1fr }
-      .plans { grid-template-columns:1fr }
       .install-steps { grid-template-columns:1fr 1fr }
       .footer-in { align-items:flex-start; flex-wrap:wrap }
       .footer-links { width:100%; margin:0; flex-wrap:wrap }
     }
     @media (max-width:420px) {
       .brand { font-size:16px }
-      .model-detail { grid-template-columns:1fr }
-      .model.active + .model-detail { max-height:180px }
       .learn-change { grid-template-columns:1fr 25px 1fr }
       .learn-word { padding:14px 8px; font-size:19px }
       .install-steps { grid-template-columns:1fr }
@@ -400,10 +304,10 @@
         Aria
       </a>
       <div class="nav-links">
-        <a href="#experience">Experience</a>
+        <a href="#usages">Use cases</a>
         <a href="#models">Models</a>
         <a href="#privacy">Privacy</a>
-        <a href="./" lang="fr" hreflang="fr">FR</a>
+        <a href="./" lang="fr" hreflang="fr" aria-label="Français">FR</a>
         <a class="button button-primary" href="#download">Download</a>
       </div>
     </div>
@@ -414,14 +318,14 @@
     <header class="hero" id="top">
       <div class="shell hero-layout">
         <div class="hero-copy">
-          <p class="hero-kicker">Voice dictation for Mac</p>
+          <p class="hero-kicker">Dictation and transcription</p>
           <h1>Your voice, <br><span>in writing.</span></h1>
           <p class="lede">Dictate a message, a note or an email. Aria puts your words at the cursor in the Mac app you’re already using.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#download">Download for Mac</a>
             <a class="hero-video" href="#video" data-play-video>Watch the video · 23 s</a>
           </div>
-          <p class="hero-offer">2,000 free words every week. No account needed.</p>
+          <p class="hero-offer">2,000 free words per week · macOS 11 or later</p>
         </div>
         <div class="demo-studio" id="demo">
           <div class="studio-heading"><strong>Dictation in action</strong><span>Mic-free examples</span></div>
@@ -475,6 +379,29 @@ Best wishes,</p>
       <span>Double-tap again to insert your text.</span>
     </div>
 
+    <section class="use-section" id="usages" aria-labelledby="uses-title">
+      <div class="shell">
+        <h2 id="uses-title">Dictate or transcribe on your Mac</h2>
+        <div class="use-grid">
+          <article>
+            <h3>Type at the cursor</h3>
+            <p>Dictate in Mail, Notes or your editor without leaving the app you write in.</p>
+            <a href="best-dictation-apps-mac.html">Dictation guide<span aria-hidden="true"> →</span></a>
+          </article>
+          <article>
+            <h3>Transcribe a file</h3>
+            <p>Import an audio or video recording and get back a transcript.</p>
+            <a href="transcribe-audio-file-mac.html">File transcription guide<span aria-hidden="true"> →</span></a>
+          </article>
+          <article>
+            <h3>Transcribe a meeting</h3>
+            <p>Record a conversation and review the transcript by speaker.</p>
+            <a href="meeting-transcription-mac.html">Meeting transcription guide<span aria-hidden="true"> →</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <div class="shell product-media">
       <section class="video-section" id="video" aria-label="Aria presentation video">
         <figure class="video-frame">
@@ -512,8 +439,8 @@ Best wishes,</p>
     <section id="experience">
       <div class="shell">
         <div class="intro reveal">
-          <div><p class="eyebrow">What makes Aria different</p><h2>It writes.<br>It does not invent.</h2></div>
-          <p class="lede">Most tools want to “improve” what you said. Aria starts by respecting your words, your language and the place where you are working.</p>
+          <h2>Dictation that keeps your words</h2>
+          <p class="lede">Aria adds punctuation and keeps the language you spoke. Choose a transformation when you want to adapt the text for another purpose.</p>
         </div>
         <div class="story">
           <article class="story-row reveal">
@@ -562,118 +489,30 @@ Best wishes,</p>
       </div>
     </section>
 
-    <section class="switch-section">
+    <section class="engine-section" id="models">
       <div class="shell">
-        <div class="intro reveal">
-          <div><p class="eyebrow">Smart fallback</p><h2>The network drops.<br>Your sentence does not.</h2></div>
-          <p class="lede">A long dictation is not a failure. Aria gives the cloud more time when you speak for longer, and only falls back to the local engine when a real failure is likely.</p>
-        </div>
-        <div class="route reveal" role="group" aria-label="Fallback flow from cloud to local and back to cloud">
-          <div class="route-node"><small>Your choice</small><div><h3>Groq Precision</h3><p>Your engine stays selected.</p></div><span class="route-state"><i></i> Active</span></div>
-          <div class="route-arrow"><span>Real failure</span></div>
-          <div class="route-node local"><small>Temporary fallback</small><div><h3>Local Parakeet</h3><p>This dictation is saved on the Mac.</p></div><span class="route-state"><i></i> Offline</span></div>
-          <div class="route-arrow"><span>Connection back</span></div>
-          <div class="route-node"><small>Automatic return</small><div><h3>Groq Precision</h3><p>Your original choice takes over again.</p></div><span class="route-state"><i></i> Restored</span></div>
-        </div>
-        <p class="adaptive reveal"><strong>Adaptive timeout:</strong> about 20 s for a short dictation, up to 72 s for two minutes of speech — before the local fallback is even considered.</p>
-      </div>
-    </section>
-
-    <section id="models">
-      <div class="shell models-layout">
-        <div class="models-copy reveal">
-          <p class="eyebrow">Your speed, your privacy</p>
-          <h2>One engine for every moment.</h2>
-          <p class="lede">An online engine or on-device audio processing. Choose what suits your needs.</p>
-        </div>
-        <div class="model-list reveal" role="radiogroup" aria-label="Aria transcription engines">
-          <button class="model active" type="button" role="radio" aria-checked="true"><i class="radio"></i><span><strong>Whisper v3 Precision</strong><span class="model-desc">Full Groq large-v3 for accents, proper nouns and rare words.</span></span><span class="model-meta">Recommended</span></button>
-          <div class="model-detail"><div class="metric"><span>Priority</span><b>Accuracy</b></div><div class="metric"><span>Network</span><b>Connection required</b></div></div>
-          <button class="model" type="button" role="radio" aria-checked="false"><i class="radio"></i><span><strong>Whisper v3 Turbo</strong><span class="model-desc">The fastest answer for everyday dictation.</span></span><span class="model-meta">Fast</span></button>
-          <div class="model-detail"><div class="metric"><span>Priority</span><b>Speed</b></div><div class="metric"><span>Network</span><b>Connection required</b></div></div>
-          <button class="model" type="button" role="radio" aria-checked="false"><i class="radio"></i><span><strong>Local Parakeet</strong><span class="model-desc">Speech to text on the Mac: the audio is sent nowhere.</span></span><span class="model-meta">Private</span></button>
-          <div class="model-detail"><div class="metric"><span>Priority</span><b>Privacy</b></div><div class="metric"><span>Audio</span><b>On this Mac</b></div></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="devices">
-      <div class="shell device-layout">
-        <div class="device-panel reveal" role="group" aria-label="Microphone selection">
-          <div class="device-title">Microphone used by Aria</div>
-          <div class="device-row on"><span class="device-dot">AP</span><span><b>AirPods Pro</b><span>Connected · selected device</span></span><i class="check"></i></div>
-          <div class="device-row"><span class="device-dot">MB</span><span><b>MacBook microphone</b><span>Available</span></span><i class="check"></i></div>
-          <div class="device-row"><span class="device-dot">AU</span><span><b>Automatic (macOS)</b><span>System or built-in mic with Bluetooth</span></span><i class="check"></i></div>
-        </div>
-        <div class="device-copy reveal">
-          <p class="eyebrow">AirPods, USB, Bluetooth</p>
-          <h2>The right mic.<br>Without losing the first word.</h2>
-          <p class="lede">Aria respects your microphone choice. In Automatic mode, it prefers an available built-in mic when the system input is Bluetooth, preserving headset playback quality. If the mic disconnects during dictation, recording stops and Aria processes the audio already captured.</p>
-          <ul><li>Recording starts before the visual meter does.</li><li>The audio stream is released as soon as dictation ends.</li><li>The text stays recoverable if the target app refuses insertion.</li></ul>
+        <h2>On your Mac or online</h2>
+        <p class="lede">Choose where your voice is processed in Aria’s settings.</p>
+        <div class="engine-grid">
+          <article><h3>Parakeet on your Mac</h3><p>After downloading the model, audio and transcription are processed on your Mac. Quota or licence checks can still require an internet connection.</p></article>
+          <article><h3>Whisper online with Groq</h3><p>Online mode requires an internet connection. It offers two versions of Whisper, Precision (Large v3) and Turbo (Large v3 Turbo).</p></article>
         </div>
       </div>
     </section>
 
     <section class="privacy" id="privacy">
       <div class="shell">
-        <div class="reveal">
-          <p class="eyebrow">Privacy you can actually read</p>
-          <h2>No small print hidden behind “AI”.</h2>
-          <p class="lede">The mode you pick states plainly what stays on the Mac and what reaches your cloud provider.</p>
-        </div>
-        <div class="privacy-list">
-          <div class="privacy-row reveal"><small>01</small><b>Local means local</b><p>With Parakeet, neither the audio nor the transcript leaves your computer.</p></div>
-          <div class="privacy-row reveal"><small>02</small><b>No server key shipped in the app</b><p>The bundled Groq mode uses a key held on the server. Your own optional keys stay encrypted in the macOS Keychain.</p></div>
-          <div class="privacy-row reveal"><small>03</small><b>Adjustable history</b><p>Keep it, cap it or switch it off, depending on how private you need to be.</p></div>
-          <div class="privacy-row reveal"><small>04</small><b>Optional screen context</b><p>Local screen reading for proper nouns can be disabled at any time.</p></div>
-          <div class="privacy-row reveal"><small>05</small><b>Anonymous count, optional measurement</b><p>To count the Macs running it, Aria downloads an empty file from GitHub on install, on each new version and once per week of use; GitHub only publishes the total. This counter can be turned off in Settings → Data. Detailed usage statistics stay off unless you accept them: then only counters and a random identifier are shared, never audio, text, email, name or hardware identifier. Opting out deletes the related aggregates. This website sends neither page views nor download clicks.</p></div>
-        </div>
+        <h2>What Aria shares</h2>
+        <p class="lede">Your selected engine determines where audio is processed. You can adjust history and screen context in the app.</p>
+        <dl class="privacy-list">
+          <div class="privacy-row"><dt>Local engine</dt><dd>With Parakeet, audio and transcripts stay on your Mac.</dd></div>
+          <div class="privacy-row"><dt>Online service</dt><dd>In the bundled Groq mode, audio goes through a relay to Groq. The Aria relay stores neither audio nor text. Personal API keys stay in the macOS Keychain.</dd></div>
+          <div class="privacy-row"><dt>Data and measurement</dt><dd>You can configure history and turn off GitHub counting in Settings → Data. Detailed usage statistics require your consent. This website sends no page view or click measurements.</dd></div>
+        </dl>
       </div>
     </section>
 
-    <section class="quote">
-      <div class="shell quote-card reveal">
-        <p><span class="eyebrow">A tool that disappears</span><br><br>Aria lives in the menu bar. It steps in on the shortcut, writes at the cursor, and hands you straight back to the app you were working in.</p>
-        <blockquote>“Good dictation should never force you to change application.”</blockquote>
-      </div>
-    </section>
 
-    <section class="pricing" id="pro">
-      <div class="shell">
-        <div class="pricing-head reveal">
-          <p class="eyebrow">Simple and final</p>
-          <h2>Try it every week.<br>Then keep Aria for life.</h2>
-          <p class="lede">The free beta includes 2,000 words a week, renewed every Monday. Pro purchases are not yet open; the planned offer is a one-time purchase with no subscription.</p>
-        </div>
-        <div class="plans">
-          <article class="plan reveal">
-            <span class="plan-badge">Free</span>
-            <h3>Aria Free</h3>
-            <div class="price">€0</div>
-            <ul>
-              <li>2,000 words every week</li>
-              <li>Automatic reset on Monday</li>
-              <li>Local and cloud engines available</li>
-              <li>Synced counter, so no accidental resets</li>
-            </ul>
-            <a class="button button-quiet" href="#download">Download for free</a>
-          </article>
-          <article class="plan pro reveal">
-            <span class="plan-badge">Coming later</span>
-            <h3>Aria Pro</h3>
-            <div class="price">€5 <small>once</small></div>
-            <ul>
-              <li>Unlimited words</li>
-              <li>Perpetual licence on three Macs</li>
-              <li>All future updates included</li>
-              <li>Restore with the key sent after payment</li>
-            </ul>
-            <a class="button button-primary" href="#download">Start for free</a>
-            <div class="payment-note">Planned offer: €5 once for three Macs. Pro purchases are not yet open during the beta. Start with the free plan.</div>
-          </article>
-        </div>
-      </div>
-    </section>
 
     <section class="beta" id="download">
       <div class="shell">
@@ -681,6 +520,7 @@ Best wishes,</p>
           <p class="eyebrow">Version 2.62.2</p>
           <h2>Download Aria for Mac</h2>
           <p class="lede">For macOS 11 or later. Choose the chip in your Mac.</p>
+          <p class="free-beta" id="pro"><strong>Free beta</strong><span>2,000 words a week for dictation and transcription. The counter resets on Mondays. Pro purchases are closed during the beta.</span></p>
           <details class="download-help">
             <summary>Apple silicon or Intel: which file should I choose?</summary>
             <p>On your Mac, open the Apple menu → <strong>About This Mac</strong>. If <strong>Chip</strong> shows Apple, choose <strong>Apple Silicon</strong>. If <strong>Processor</strong> shows Intel, choose <strong>Intel</strong>.</p>
@@ -729,12 +569,10 @@ Best wishes,</p>
         <details><summary>Does Aria translate my speech into English?</summary><p>No. The transcript keeps the language you spoke. Transformations such as Email or Key points only apply when you choose them.</p></details>
         <details><summary>Which Mac apps does it work in?</summary><p>Aria types at the cursor, so it works in Mail, Messages, Notes, Slack, Teams, browsers, code editors and any standard macOS text field.</p></details>
         <details><summary>How does the free limit work?</summary><p>Aria Free includes 2,000 words per week and resets every Monday on server time. A brief connection is needed to check the counter; reinstalling the app or changing the Mac clock does not create a new quota.</p></details>
-        <details><summary>Is the €5 a subscription?</summary><p>Pro purchases are not yet open. The planned offer is a €5 one-time purchase for three Macs, with unlimited words and future updates included. The beta lets you start for free with 2,000 words a week.</p></details>
-        <details><summary>What happens during a long dictation?</summary><p>The cloud timeout grows with the recorded duration. Two minutes of speech gets a far longer allowance than a short sentence before the local fallback is even considered.</p></details>
-        <details><summary>Does Aria work with AirPods?</summary><p>Yes. You can explicitly select the headset microphone. In Automatic mode, Aria prefers an available built-in mic when the system input is Bluetooth, avoiding the headset’s phone-call mode.</p></details>
-        <details><summary>Why does macOS show a warning?</summary><p>Aria is signed but not yet notarised by Apple. After a first open attempt, use System Settings → Privacy &amp; Security → Open Anyway. The upcoming Developer ID build removes this step.</p></details>
+        <details><summary>Can I buy Aria Pro?</summary><p>Pro purchases are closed during the beta. The available plan includes 2,000 free words a week.</p></details>
+        <details><summary>Why does macOS show a warning?</summary><p>Aria is signed but not yet notarised by Apple. After the first attempt to open it, follow the <a href="install-aria-mac.html">installation guide</a> to verify the file and allow it to open.</p></details>
         <details><summary>How do updates work?</summary><p>Aria checks the public manifest at launch and then every six hours. It resumes the download of the DMG matching your Mac when needed, checks its size, its SHA-256 and its Apple identity, then updates the app in place. If the new version fails to start, Aria restores the previous one automatically. A published minimum version makes an update mandatory, without ever blocking Aria offline.</p></details>
-        <details><summary>How do you know whether Aria is used?</summary><p>Three numbers, kept apart. Downloads of the “Installer” file in this repository count downloads from the website; downloads of the identical file without “Installer” count automatic updates. To know how many Macs really run Aria, the app downloads an empty file from GitHub on first launch, on each new version and once per week of use: GitHub only publishes the total, with no identifier, text or setting. This counter can be turned off in Settings → Data. Detailed sharing of launches and dictations stays off unless you turn it on.</p></details>
+        <details><summary>What do the GitHub counters measure?</summary><p>GitHub counts downloads by file, including direct links, tests and repeated requests. These counters do not identify traffic sources or provide a count of Macs or people. Aria also sends separate usage signals by requesting small, empty files from GitHub. You can turn this counting off in Settings → Data.</p></details>
       </div>
     </section>
 
@@ -755,6 +593,7 @@ Best wishes,</p>
       <div class="shell read-next-in">
         <h2 class="eyebrow" id="read-next">Read next</h2>
         <div class="read-next-links">
+          <a href="voiceink-alternative.html">VoiceInk alternative</a>
           <a href="best-dictation-apps-mac.html">Best dictation apps for Mac, compared</a>
           <a href="wispr-flow-alternative.html">Wispr Flow alternative</a>
           <a href="superwhisper-alternative.html">Superwhisper alternative</a>
@@ -771,7 +610,6 @@ Best wishes,</p>
       </div>
     </section>
   </main>
-
 
   <footer>
     <div class="shell footer-in">
@@ -817,27 +655,6 @@ Best wishes,</p>
       var updateNav = function () { nav.classList.toggle('scrolled',window.scrollY > 12); };
       window.addEventListener('scroll',updateNav,{ passive:true });
       updateNav();
-
-      var models = Array.prototype.slice.call(document.querySelectorAll('.model'));
-      function selectModel(model, focus) {
-        models.forEach(function (item) {
-          var active = item === model;
-          item.classList.toggle('active',active);
-          item.setAttribute('aria-checked',String(active));
-          item.tabIndex = active ? 0 : -1;
-        });
-        if (focus) model.focus();
-      }
-      models.forEach(function (model, index) {
-        model.addEventListener('click',function () { selectModel(model,false); });
-        model.addEventListener('keydown',function (event) {
-          var step = { ArrowDown:1, ArrowRight:1, ArrowUp:-1, ArrowLeft:-1 }[event.key];
-          if (!step) return;
-          event.preventDefault();
-          selectModel(models[(index + step + models.length) % models.length],true);
-        });
-      });
-      selectModel(document.querySelector('.model.active') || models[0],false);
 
       // « Voir Aria écrire » : le lien mène à la vidéo de la page et la lance (le clic autorise le son).
       var playLink = document.querySelector('[data-play-video]');
