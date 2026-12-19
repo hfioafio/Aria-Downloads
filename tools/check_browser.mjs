@@ -5,7 +5,7 @@ import { createServer } from 'node:http'
 import { readFile, mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { resolve, extname, sep } from 'node:path'
-import { parisDay, summarize } from '../docs/stats-data.mjs'
+import { EVENTS, parisDay, summarize } from '../docs/stats-data.mjs'
 
 const root = resolve(import.meta.dirname, '..')
 const output = resolve(root, 'work/browser-check')
@@ -216,17 +216,23 @@ try {
   const latest = summarize([published, signals, preview, historical], now)
   const previous = { ...latest, at: prior.toISOString(), day: parisDay(prior),
     signals: { ...latest.signals, 'external-install': 9, 'external-day': 14, 'first-use': 6 } }
+  const legacy = { tag_name: 'v2.62.2', assets: [asset('Aria-Installer-2.62.2-Intel.dmg', 3)] }
+  const legacySignals = { ...signals, assets: signals.assets.map(a =>
+    EVENTS.includes(a.name.replace(/\.txt$/, '')) ? { ...a, download_count: 0 } : a) }
+  const legacyPrevious = summarize([legacy, legacySignals], prior)
   await call('Page.addScriptToEvaluateOnNewDocument', { source: `(() => {
     const request = fetch;
+    const uncovered = new URL(location.href).searchParams.get('check') === 'uncovered';
     window.statsRequestCount = 0;
     window.fetch = async (...args) => {
       const address = new URL(args[0], location.href);
       if (address.hostname === 'api.github.com') {
         window.statsRequestCount++;
         if (window.statsFail) return new Response(null, {status: 429});
+        if (uncovered) return Response.json(${JSON.stringify([legacy, legacySignals])});
         return Response.json(address.searchParams.get('page') === '1' ? ${JSON.stringify(pageOne)} : ${JSON.stringify([signals, preview, historical])});
       }
-      if (address.pathname.endsWith('/history.json')) return Response.json({snapshots:[${JSON.stringify(previous)}]});
+      if (address.pathname.endsWith('/history.json')) return Response.json({snapshots:[uncovered ? ${JSON.stringify(legacyPrevious)} : ${JSON.stringify(previous)}]});
       if (address.pathname.endsWith('/discussion.json')) {
         return Response.json({count: 3, at: new Date().toISOString(), url: 'https://github.com/hfioafio/Aria-Downloads/discussions/2'});
       }
@@ -260,6 +266,32 @@ try {
     assert.equal(await evaluate(`document.querySelector('.card strong').textContent`), '7')
     report.cases.push({ name: `stats-${width}-${theme}`, pagination:2, firstUse:7, excludedInternal:true, daily:'7 and 30 days', fallback:'dated snapshot' })
   }
+  await evaluate("localStorage.removeItem('aria-external-signals-v2')")
+  await call('Page.navigate', { url: `${base}/docs/stats.html?check=uncovered` })
+  await wait(`document.getElementById('status').textContent === 'Données GitHub actualisées'`)
+  assert.equal(await evaluate("document.getElementById('answer').textContent"), 'Usage extérieur non mesuré')
+  assert.deepEqual(await evaluate(`[...document.querySelectorAll('.card strong, #levels strong')].map(e=>e.textContent)`),
+    ['—','—','—','—','—','—','—'])
+  assert.equal(await evaluate(`[...document.querySelectorAll('#daily td')].every(e=>e.textContent === '—')`), true)
+  await wait(`document.getElementById('github-response-count').textContent === '3'`)
+  const csvRows = await evaluate(String.raw`(async () => {
+    let csv;
+    const createObjectURL = URL.createObjectURL;
+    const click = HTMLAnchorElement.prototype.click;
+    try {
+      URL.createObjectURL = blob => { csv = blob.text(); return 'blob:stats-test'; };
+      HTMLAnchorElement.prototype.click = () => {};
+      document.getElementById('csv').click();
+      return (await csv).split('\r\n').slice(1);
+    } finally {
+      URL.createObjectURL = createObjectURL;
+      HTMLAnchorElement.prototype.click = click;
+    }
+  })()`)
+  assert.equal(csvRows.length, 7)
+  assert.ok(csvRows.every(row => /^\d{4}-\d{2}-\d{2};;;$/.test(row)))
+  await capture('stats-390-dark-uncovered')
+  report.cases.push({ name: 'stats-uncovered', totals: 'unmeasured', csv: 'blank metrics', externalResponses: 3 })
   assert.deepEqual(report.errors, [], 'JavaScript errors')
   assert.deepEqual(report.externalRequests, [], 'Unexpected external requests')
   if (process.argv.includes('--render-share')) {

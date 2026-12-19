@@ -1,4 +1,4 @@
-import { STATS_ARCHIVE_ROOT, normalizeDiscussionSnapshot, fetchDiscussionSnapshot, normalizeFrame, compatible, fetchPublicReleases, summarize, dailyChanges } from './stats-data.mjs'
+import { STATS_ARCHIVE_ROOT, normalizeDiscussionSnapshot, fetchDiscussionSnapshot, normalizeFrame, compatible, fetchPublicReleases, summarize, usageTotals, dailyChanges } from './stats-data.mjs'
 
 const seed = null
 const $ = id => document.getElementById(id)
@@ -51,15 +51,16 @@ function card(title, n, detail, i) {
   return item
 }
 function overview() {
-  const a = frame?.signals || {}
+  const a = usageTotals(frame)
   const active = ['first-use','external-day','external-week','active-5','active-25'].some(k => a[k] > 0)
   const introduced = compatible(frame?.version)
   put('answer', !frame ? 'Mesure de l’audience' : active ? 'Des dictées ont été signalées' :
     a['external-install'] > 0 ? 'Aria a été ouverte sur de nouveaux profils' :
-    'Aucun usage extérieur confirmé')
+    introduced === true ? 'Aucun usage extérieur confirmé' : 'Usage extérieur non mesuré')
   put('coverage', !frame ? 'Aucun relevé fiable pour le moment.' :
     introduced === false ? 'La version publique ' + frame.version + ' ne mesure pas encore ces usages. Le nombre réel d’utilisateurs reste inconnu.' :
-      'Seuls les profils qui participent à la mesure sont visibles. Une même personne peut avoir plusieurs profils.')
+    introduced === null ? 'La version publique n’a pas pu être confirmée.' :
+    'Seuls les profils qui participent à la mesure sont visibles. Une même personne peut avoir plusieurs profils.')
   put('asof',frame ? 'Relevé du ' + stamp(frame.at,true) : '')
   const signals = [
     card('Premières dictées',a['first-use'],'Une seule fois par profil',0),
@@ -93,8 +94,7 @@ function draw() {
   }
   const key = $('measure').value
   entries = dailyChanges(historyRows,frame,period)
-  const covered = compatible(frame.version) !== false || Object.values(frame.signals).some(n => n > 0)
-  if (!covered) for (const row of entries) for (const k of Object.keys(frame.signals)) row[k] = null
+  const covered = compatible(frame.version) === true
   const known = entries.filter(row => row[key] !== null)
   const max = Math.max(1,...known.map(row => row[key]))
   $('empty').hidden = known.length > 0

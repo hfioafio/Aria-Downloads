@@ -59,6 +59,15 @@ export function compatible(version) {
   const [major,minor,patch] = version.slice(1).split('.').map(Number)
   return major > 2 || (major === 2 && (minor > 67 || (minor === 67 && patch >= 1)))
 }
+export function usageTotals(frame) {
+  const covered = compatible(frame?.version) === true
+  const totals = {}
+  for (const key of EVENTS) {
+    const value = frame?.signals[key]
+    totals[key] = covered || value > 0 ? value ?? null : null
+  }
+  return totals
+}
 export async function fetchPublicReleases(repo = REPO, headers = {}, request = fetch) {
   const ids = new Set()
   const result = []
@@ -80,18 +89,24 @@ export async function fetchPublicReleases(repo = REPO, headers = {}, request = f
   throw Error('Pagination incomplète')
 }
 // A point is the difference between the last available snapshots of two consecutive
-// Paris days. Counter resets and missing samples are gaps, never zero activity.
+// Paris days. A positive change is evidence even on the first covered day.
+// Equal counts only measure zero activity if both snapshots are covered.
 export function dailyChanges(history, current, days) {
   const sorted = [...(Array.isArray(history) ? history : []), current].map(normalizeFrame)
     .filter(f => f && Date.parse(f.at) <= Date.parse(current.at)).sort((a,b) => a.at.localeCompare(b.at))
-  const byDay = new Map(sorted.map(s => [s.day, s.signals]))
+  const byDay = new Map(sorted.map(s => [s.day, s]))
   const base = Date.parse(current.day + 'T12:00:00Z')
   const dayFor = i => new Date(base - i * 86400000).toISOString().slice(0,10)
   return Array.from({length: days}, (_,i) => {
     const day = dayFor(days - 1 - i)
     const a = byDay.get(dayFor(days - i)), b = byDay.get(day)
+    const covered = compatible(a?.version) === true && compatible(b?.version) === true
     const row = {day}
-    for (const key of EVENTS) row[key] = a?.[key] != null && b?.[key] != null && b[key] >= a[key] ? b[key] - a[key] : null
+    for (const key of EVENTS) {
+      const before = a?.signals[key], after = b?.signals[key]
+      const change = before == null || after == null ? null : after - before
+      row[key] = change > 0 || (change === 0 && covered) ? change : null
+    }
     return row
   })
 }
