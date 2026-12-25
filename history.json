@@ -106,6 +106,21 @@
     "active-25": 0,
     "external-update": 0
    }
+  },
+  {
+   "schema": 2,
+   "at": "2026-12-25T02:30:48.963Z",
+   "day": "2026-12-25",
+   "version": "v2.62.2",
+   "signals": {
+    "external-install": 0,
+    "first-use": 0,
+    "external-day": 0,
+    "external-week": 0,
+    "active-5": 0,
+    "active-25": 0,
+    "external-update": 0
+   }
   }
  ]
 }
