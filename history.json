@@ -211,6 +211,21 @@
     "active-25": 0,
     "external-update": 0
    }
+  },
+  {
+   "schema": 2,
+   "at": "2027-01-01T03:46:11.739Z",
+   "day": "2027-01-01",
+   "version": "v2.62.2",
+   "signals": {
+    "external-install": 0,
+    "first-use": 0,
+    "external-day": 0,
+    "external-week": 0,
+    "active-5": 0,
+    "active-25": 0,
+    "external-update": 0
+   }
   }
  ]
 }
